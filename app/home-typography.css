@@ -1,0 +1,77 @@
+/* A local typeface keeps the homepage consistent across devices. */
+body.apple-typography .editorial-home,
+body.apple-typography .editorial-home * {
+  font-family: "Inter Project", var(--font-system) !important;
+  font-optical-sizing: auto;
+  font-synthesis: none;
+}
+
+body.apple-typography .editorial-home .home-intro h1 {
+  font-size: clamp(2.875rem, 5.4vw, 5rem);
+  font-weight: 450 !important;
+  letter-spacing: -.05em !important;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+body.apple-typography .editorial-home .home-lead {
+  font-size: clamp(1.25rem, 1.6vw, 1.4375rem);
+  font-weight: 400 !important;
+  letter-spacing: -.018em !important;
+  line-height: 1.55;
+  max-width: 36ch;
+}
+
+body.apple-typography .editorial-home .home-exploring {
+  color: #5d6570;
+  font-size: 1rem;
+  letter-spacing: -.012em !important;
+  line-height: 1.65;
+}
+
+body.apple-typography .editorial-home .editorial-kicker {
+  font-size: .875rem;
+  letter-spacing: .055em !important;
+}
+
+body.apple-typography .editorial-home :is(.work-index-heading h2, .work-entry h3) {
+  font-weight: 500 !important;
+}
+
+.editorial-home .work-entry-description {
+  max-width: 31ch;
+  color: #343a35;
+  font-size: clamp(1.125rem, 1.55vw, 1.375rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.editorial-home .work-entry-evidence {
+  max-width: 38ch;
+  margin: 14px 0 0;
+  color: #626661;
+  font-size: .875rem;
+  line-height: 1.6;
+}
+
+.editorial-home .work-entry-result {
+  display: block;
+  width: fit-content;
+  margin-top: 10px;
+  color: #24272b;
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  body.apple-typography .editorial-home .home-intro h1 {
+    font-size: clamp(2.5rem, 10.5vw, 3.375rem);
+    letter-spacing: -.045em !important;
+  }
+
+  body.apple-typography .editorial-home .home-lead {
+    font-size: 1.1875rem;
+    max-width: 34ch;
+  }
+}

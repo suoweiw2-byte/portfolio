@@ -1,0 +1,15 @@
+/* Shared Crossover Car typography and reading rhythm for both case studies. */
+.project-reading-layout.car-story {
+  font-family: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
+}
+.project-reading-layout.car-story :is(.project-chapter-heading h2, .clips-section-intro h2, .project-detail h3, .clips-decision-heading h3, .case-study-ending h2) {
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+.project-reading-layout.car-story .project-media { margin-top: 40px; }
+.project-reading-layout.car-story .project-copy + .project-note { margin-top: 26px; }
+.project-reading-layout.car-story .project-note + .project-copy { margin-top: 26px; }
+@media (max-width: 600px) {
+  .project-reading-layout.car-story .project-media { margin-top: 36px; }
+}

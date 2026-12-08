@@ -1,0 +1,16 @@
+/* Logo option D: Fraunces wordmark with a hand-drawn underline. */
+.identity .wordmark { position: relative; display: inline-block; padding-bottom: 7px; font-family: var(--font-display); font-weight: 400; font-size: 23px; letter-spacing: -.02em; line-height: 1; color: var(--navy, #192a42); white-space: nowrap; font-variation-settings: "SOFT" 50, "WONK" 0; }
+.identity .wordmark em { font-style: italic; color: #2d5a43; }
+.identity .wordmark-line { position: absolute; left: 1px; right: -6px; bottom: 0; height: 7px; background: url("/logo-underline.svg") no-repeat center / 100% 100%; transform-origin: left center; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.identity:is(:hover, :focus-visible) .wordmark-line { transform: scaleX(1.08); }
+.identity .planet-mark { display: none; }
+.portfolio-case .identity .wordmark { font-size: 19px; }
+@media (max-width: 560px) { .identity .wordmark { font-size: 20px; } }
+@media (prefers-reduced-motion: reduce) { .identity .wordmark-line { transition: none; } }
+
+/* apple-typography.css forces Inter on every element (body.apple-typography * { font-family: … !important }). */
+html body.apple-typography .identity :is(.wordmark, .wordmark em) {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  letter-spacing: -.02em !important;
+}

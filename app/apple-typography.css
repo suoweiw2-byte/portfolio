@@ -1,0 +1,64 @@
+/* System text with a dedicated display face for project opening titles. */
+@font-face {
+  font-family: "Inter Project";
+  src: url("/fonts/InterVariable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --font-system: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-geist: var(--font-system);
+  --font-nunito-sans: var(--font-system);
+  --font-hand: var(--font-system);
+}
+
+/* Page styles previously selected several different typefaces. This global
+   override intentionally includes labels, controls, and live UI diagrams. */
+body.apple-typography,
+body.apple-typography * {
+  font-family: var(--font-system) !important;
+}
+body.apple-typography {
+  font-weight: 400;
+  letter-spacing: -.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+body.apple-typography :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 600 !important;
+}
+body.apple-typography h1 { letter-spacing: -.04em !important; }
+body.apple-typography h2 { letter-spacing: -.025em !important; }
+body.apple-typography :is(h3, h4, h5, h6) { letter-spacing: -.015em !important; }
+body.apple-typography :is(p, li, dd) {
+  font-weight: 400 !important;
+  letter-spacing: -.01em !important;
+}
+body.apple-typography :is(strong, b) { font-weight: 600 !important; }
+body.apple-typography :is(button, input, select, textarea, summary, dt) { font-weight: 500 !important; }
+body.apple-typography :is(.header nav a, .text-link, .identity strong) { font-weight: 500 !important; }
+body.apple-typography :is(.editorial-kicker, .section-kicker, .car-eyebrow, .project-eyebrow, .clips-kicker, .work-entry-meta, .quiet-tags) {
+  font-weight: 500 !important;
+  letter-spacing: .015em !important;
+}
+body.apple-typography .handwritten-caption { rotate: 0deg; letter-spacing: .01em; }
+body.apple-typography :is(code, pre, kbd, samp) {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace !important;
+}
+
+/* A shared title treatment for ClipsInsight, SRD, and Crossover Car. */
+body.apple-typography .project-hero-title {
+  font-family: "Inter Project", "Helvetica Neue", Arial, sans-serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(2.25rem, 4.2vw, 4.5rem) !important;
+  letter-spacing: -.045em !important;
+  line-height: 1.06 !important;
+  color: #202124;
+  font-optical-sizing: auto;
+  font-feature-settings: "liga" 1, "calt" 1;
+  font-synthesis: none;
+  text-wrap: balance;
+}

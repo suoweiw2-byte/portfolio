@@ -1,0 +1,69 @@
+/* Project covers: a color field per project with one or two enlarged interface fragments floating on it. */
+.project-art {
+  --art-bg: #efeee8;
+  --art-ink: #4d5560;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--art-bg);
+  isolation: isolate;
+}
+.project-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(color-mix(in srgb, var(--art-ink) 22%, transparent) 1px, transparent 1px);
+  background-size: 18px 18px;
+  opacity: .5;
+}
+.project-art-note {
+  position: absolute;
+  left: 6%;
+  top: 7%;
+  color: var(--art-ink);
+  font-size: .6875rem;
+  font-weight: 500;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.project-art-small .project-art-note { font-size: .5625rem; }
+.project-art-frame {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 1px 2px #1a1f2a14, 0 18px 40px -16px #1a1f2a40;
+  transition: transform 520ms var(--motion-ease);
+}
+.project-art-small .project-art-frame { border-radius: 7px; }
+.project-art-frame img { display: block; width: 100%; height: auto; }
+
+/* ClipsInsight: the two key metrics in front, the ranked list behind. */
+.project-art-clips { --art-bg: #ece6fb; --art-ink: #6a4fb3; }
+.project-art-clips .project-art-layer-1 { left: 6%; top: 21%; width: 80%; z-index: 2; rotate: -2deg; }
+.project-art-clips .project-art-layer-2 { right: -10%; bottom: 13%; width: 96%; rotate: 1.5deg; }
+
+/* SRD: the live homepage, bleeding off the bottom edge. */
+.project-art-srd { --art-bg: #2f2357; --art-ink: #cbbcf2; }
+.project-art-srd .project-art-layer-1 { left: 12%; top: 20%; width: 76%; border-radius: 10px 10px 0 0; }
+
+/* Crossover Car: the AutoMatch opening question. */
+.project-art-car { --art-bg: #fbe4d3; --art-ink: #b4572a; }
+.project-art-car .project-art-layer-1 { left: 8%; top: 28%; width: 84%; rotate: -1.5deg; }
+
+/* Portfolio: the About headline. */
+.project-art-portfolio { --art-bg: #dfe9df; --art-ink: #3d6b4f; }
+.project-art-portfolio .project-art-layer-1 { left: 13%; top: 26%; width: 74%; rotate: 2deg; }
+
+a:is(:hover, :focus-visible) .project-art-layer-1 { transform: translateY(-4px) rotate(-.5deg) scale(1.02); }
+a:is(:hover, :focus-visible) .project-art-layer-2 { transform: translateX(-6px); }
+@media (prefers-reduced-motion: reduce) {
+  .project-art-frame { transition: none; }
+  a:is(:hover, :focus-visible) :is(.project-art-layer-1, .project-art-layer-2) { transform: none; }
+}
+@media (max-width: 560px) { .project-art-small .project-art-note { display: none; } }

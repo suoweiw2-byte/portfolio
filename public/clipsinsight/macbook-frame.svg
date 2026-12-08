@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" fill="none">
+  <defs>
+    <linearGradient id="rim" x1="600" y1="10" x2="600" y2="706" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d6d7da"/>
+      <stop offset=".35" stop-color="#8b8d93"/>
+      <stop offset="1" stop-color="#b8bac0"/>
+    </linearGradient>
+    <linearGradient id="deck" x1="600" y1="704" x2="600" y2="726" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c4c6cd"/>
+      <stop offset=".6" stop-color="#f0f1f4"/>
+      <stop offset="1" stop-color="#cfd1d8"/>
+    </linearGradient>
+    <linearGradient id="front" x1="600" y1="724" x2="600" y2="742" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c0c2ca"/>
+      <stop offset=".35" stop-color="#a5a7b0"/>
+      <stop offset="1" stop-color="#777a84"/>
+    </linearGradient>
+    <linearGradient id="recess" x1="600" y1="724" x2="600" y2="732" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#92959f"/>
+      <stop offset="1" stop-color="#c3c5cd"/>
+    </linearGradient>
+    <filter id="shadow" x="0" y="712" width="1200" height="48" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+  <ellipse cx="600" cy="746" rx="527" ry="5" fill="#262936" opacity=".18" filter="url(#shadow)"/>
+  <rect x="60" y="10" width="1080" height="696" rx="22" fill="url(#rim)" stroke="#8e9097"/>
+  <rect x="63" y="13" width="1074" height="690" rx="19" fill="#191a1e"/>
+  <rect x="64.5" y="14.5" width="1071" height="687" rx="18" stroke="#33343a"/>
+  <!-- The HTML display occupies x=72, y=24, width=1056, height=660. -->
+  <rect x="72" y="24" width="1056" height="660" rx="12" fill="#edeaf3"/>
+  <path d="M60 704H1140L1190 724H10L60 704Z" fill="url(#deck)" stroke="#b0b2bb"/>
+  <rect x="101" y="703" width="998" height="5" rx="2.5" fill="#45464d"/>
+  <path d="M10 724H1190C1190 733 1174 742 1152 742H48C26 742 10 733 10 724Z" fill="url(#front)"/>
+  <path d="M12 724H1188" stroke="#f4f5f7" stroke-width="1.5"/>
+  <path d="M510 724H690C687 730 681 732 674 732H526C519 732 513 730 510 724Z" fill="url(#recess)"/>
+  <path d="M526 732H674" stroke="#e2e3e8" stroke-opacity=".65"/>
+  <path d="M49 742H1151" stroke="#6e717b" stroke-opacity=".5"/>
+</svg>

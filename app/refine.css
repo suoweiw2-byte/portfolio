@@ -1,0 +1,83 @@
+/* Refinement layer: a display face for headlines, one green accent, and a shared frame for case openings. */
+@font-face {
+  font-family: "Bricolage Display";
+  src: url("/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+:root {
+  --font-display: "Bricolage Display", "Inter Project", var(--font-system);
+  --accent-soft: #e6eee7;
+  --frame: #efeee8;
+}
+
+/* The :is() list carries an id, so these rules outrank the global typography overrides. */
+html body.apple-typography :is(h1, .work-index-heading h2, .work-entry h3, #about-title, #about-title *, #__display) {
+  font-family: var(--font-display) !important;
+  font-optical-sizing: auto;
+}
+html body.apple-typography :is(.home-intro h1, #__display) { font-weight: 500 !important; letter-spacing: -.045em !important; }
+html body.apple-typography :is(.work-entry h3, h1.project-hero-title, #__display) { font-weight: 500 !important; letter-spacing: -.035em !important; }
+html body.apple-typography :is(#about-title, #about-title *) { font-weight: 600 !important; letter-spacing: -.03em !important; }
+@media (max-width: 600px) { .home-exploring br { display: none; } }
+
+/* Section titles now anchor the page instead of reading as labels. */
+html body.apple-typography :is(.work-index-heading h2, #__display) {
+  font-size: clamp(2rem, 3.6vw, 3.25rem) !important;
+  font-weight: 500 !important;
+  letter-spacing: -.04em !important;
+  line-height: 1.05;
+}
+.work-index-heading { align-items: end; padding-top: 40px; }
+
+/* One accent for everything clickable or measured. */
+.editorial-home .home-intro .text-link { color: var(--editorial-accent); }
+.work-entry-link:is(:hover, :focus-visible) .work-open { color: var(--editorial-accent); }
+.work-entry-link:is(:hover, :focus-visible) h3 { color: var(--editorial-accent); transition: color 240ms ease; }
+.editorial-home .work-entry-result {
+  margin-top: 14px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  color: var(--editorial-accent) !important;
+  background: var(--accent-soft);
+  font-size: 1.125rem !important;
+  font-weight: 500 !important;
+}
+
+/* Availability sits next to the primary action in the hero. */
+.home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.open-to-work {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid #d4ddd5;
+  border-radius: 999px;
+  color: var(--editorial-accent);
+  background: #f3f6f1;
+  font-size: .875rem;
+  font-weight: 500;
+  transition: background 200ms ease, border-color 200ms ease;
+}
+.open-to-work::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #3f8a5f; box-shadow: 0 0 0 3px #3f8a5f26; }
+.open-to-work:is(:hover, :focus-visible) { background: var(--accent-soft); border-color: #b9cbbd; }
+
+/* Bring the hand-drawn planet closer to the muted page palette. */
+.home-universe .main-planet img { filter: saturate(.8) brightness(1.02); }
+
+/* Every case opens on the same warm frame used by the home covers. */
+html body .car-story .car-hero.project-hero-compact .car-hero-media > a {
+  display: block !important;
+  padding: clamp(14px, 2.6vw, 36px) !important;
+  border: 0 !important;
+  border-radius: 20px !important;
+  background: var(--frame) !important;
+  box-shadow: none !important;
+}
+html body .car-story .car-hero.project-hero-compact .car-hero-media > a > img {
+  border-radius: 10px !important;
+  box-shadow: 0 14px 40px -18px #241b3d40;
+}
+html body .clips-case .project-hero-with-impact .clips-hero-comparison { background: var(--frame) !important; border-color: transparent !important; border-radius: 20px !important; box-shadow: none !important; }

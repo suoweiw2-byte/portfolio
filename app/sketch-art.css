@@ -1,0 +1,27 @@
+/* Sketchbook category covers + hero decorations (replaces the generic illustrations, planet and rocket). */
+.category-art.category-sketch, .category-art.category-sketch.category-art-content, .category-art.category-sketch.category-art-data { background: #f7f5ee; }
+.category-art.category-sketch svg { display: block; width: 100%; height: 100%; }
+.orbit-category-data .category-art.category-sketch svg { width: 100%; margin: 0; }
+
+.sketch-decor { position: absolute; display: block; pointer-events: none; }
+.sketch-decor svg, .orbit-hero-art .sketch-decor svg { display: block; width: 100%; height: auto; overflow: visible; opacity: 1; fill: #000; stroke: none; stroke-width: 1px; }
+.sketch-planet { left: 50%; top: 0; width: clamp(120px, 11vw, 160px); translate: -50% 0; }
+.sketch-reg { width: 22px; }
+.sketch-reg-a { left: 29%; top: 19%; }
+.sketch-reg-b { right: 24%; top: 33%; }
+.sketch-question { left: 7%; bottom: 21%; width: clamp(170px, 15vw, 220px); rotate: -4deg; }
+.sketch-plane { right: 22%; bottom: 16%; width: clamp(90px, 8vw, 120px); }
+
+@media (min-width: 1021px) and (max-width: 1200px) {
+  .sketch-question { left: 3%; bottom: 23%; }
+}
+@media (max-width: 1020px) {
+  .sketch-question, .sketch-plane, .sketch-reg { display: none; }
+  .sketch-planet { top: 4px; width: 120px; }
+}
+@media (max-width: 650px) {
+  /* Stack the sketch above the copy so the drawings stay readable on phones. */
+  .orbit-category > a, .orbit-category-data > a { display: flex; flex-direction: column; }
+  .orbit-category .category-art.category-sketch { width: 100%; height: auto; aspect-ratio: 300 / 172; }
+  .orbit-category .category-art.category-sketch svg { width: 100%; height: 100%; max-width: none; margin: 0; }
+}

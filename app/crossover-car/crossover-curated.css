@@ -1,0 +1,158 @@
+/* Route-local reading and evidence styles, aligned with ClipsInsight. */
+.car-curated {
+  --car-ink: #1d1d1f;
+  --car-muted: #6e6e73;
+  --car-copy: #424245;
+  --car-card-border: #e8e8e8;
+  --car-card-shadow: 0 4px 20px rgb(0 0 0 / 3%);
+  font-family: var(--font-system);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+/* Let the original cover fill the opening instead of shrinking to a viewport row. */
+.car-curated.car-story .car-hero.project-hero-compact {
+  height: auto;
+  grid-template-rows: auto auto auto;
+}
+.car-curated.car-story .car-hero.project-hero-compact h1 {
+  font-size: clamp(2.75rem, 4.5vw, 4.5rem);
+}
+.car-curated.car-story .car-hero.project-hero-compact .car-hero-media {
+  display: block;
+}
+.car-curated.car-story .car-hero.project-hero-compact .car-hero-media > a {
+  display: block;
+  padding: 0;
+}
+.car-curated.car-story .car-hero.project-hero-compact .car-hero-media > a > img {
+  height: auto;
+  max-height: none;
+  border-radius: 0;
+  /* Hide the prototype's footer disclaimer and lift the hazy photo slightly. */
+  aspect-ratio: 2880 / 1300;
+  object-fit: cover;
+  object-position: 50% 0;
+  filter: contrast(1.08) saturate(1.08);
+}
+.car-curated .car-chapter { margin-top: clamp(88px, 9vw, 140px); }
+.car-curated .car-chapter-heading { margin-bottom: 24px; }
+.car-curated .car-chapter-heading .car-eyebrow { margin-bottom: 16px; font-size: .9375rem; font-weight: 500; }
+.car-curated .car-chapter-heading h2 { font-size: clamp(1.65rem, 2.3vw, 2rem); font-weight: 600; line-height: 1.25; letter-spacing: -.025em; color: var(--car-ink); }
+.car-curated .car-copy { max-width: none; color: var(--car-copy); font-size: 1.125rem; line-height: 1.65; font-weight: 400; letter-spacing: -.01em; }
+.car-curated mark { padding: 1px 3px; color: #25282b; background: #fff3a0; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.car-curated strong { font-weight: 600; }
+.car-curated .car-brief { margin: 32px 0 0; }
+.car-curated .car-brief > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 28px; border-top: 1px solid #e7e8e6; padding: 22px 0; }
+.car-curated .car-brief dt { font-size: .9375rem; line-height: 1.65; color: var(--car-muted); }
+.car-curated .car-brief dd { margin: 0; color: var(--car-copy); font-size: 1.125rem; line-height: 1.65; letter-spacing: -.01em; }
+.car-curated .car-problem-points { margin-top: 32px; }
+.car-curated .car-problem-points > p { margin-bottom: 24px; color: var(--car-muted); font-size: .9375rem; font-weight: 400; line-height: 1.6; }
+.car-curated .car-problem-points ul { gap: 24px; }
+.car-curated .car-problem-points li:nth-child(n) { min-height: 0; padding: 32px; border: 1px solid var(--car-card-border); border-radius: 24px; background: #fff; box-shadow: var(--car-card-shadow); color: #636363; font-size: 1rem; line-height: 1.6; }
+.car-curated .car-problem-points .car-problem-stat { margin-bottom: 20px; color: var(--car-ink); font-size: clamp(2.5rem, 4vw, 3.25rem); font-weight: 600; line-height: 1; letter-spacing: -.04em; }
+.car-curated .car-problem-points li strong { margin-bottom: 12px; color: var(--car-ink); font-size: 1.375rem; line-height: 1.25; letter-spacing: -.025em; }
+.car-curated .car-problem-points .car-problem-source { padding-top: 24px; color: var(--car-muted); font-size: .875rem; }
+.car-curated .car-entry-section { margin-top: 28px; }
+.car-curated .car-entry-section .car-copy { font-size: 1rem; color: var(--car-muted); }
+.car-curated .car-feature-overview { margin-top: 12px; }
+.car-curated .car-feature-overview ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.car-curated .car-feature-overview a { display: grid; gap: 10px; height: 100%; padding: 24px; border: 1px solid var(--car-card-border); border-radius: 16px; color: var(--car-ink); text-decoration: none; }
+.car-curated .car-feature-name { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 1.125rem; line-height: 1.35; font-weight: 600; }
+.car-curated .car-feature-name > span { color: var(--car-muted); font-size: 1rem; font-weight: 400; }
+.car-curated .car-feature-purpose { color: var(--car-muted); font-size: .9375rem; line-height: 1.5; }
+.car-curated .car-feature-overview a:hover { border-color: #b9b9b9; background: #fafaf9; }
+.car-curated .car-feature-overview a:focus-visible { outline: 2px solid var(--car-ink); outline-offset: 4px; }
+.car-curated .car-evidence > figcaption { margin-top: 16px; color: var(--car-muted); font-size: .9375rem; line-height: 1.6; }
+.car-curated .car-evidence { min-width: 0; margin: 32px 0 0; }
+.car-curated .car-evidence-switch { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; width: fit-content; max-width: 100%; margin: 0 auto 16px; padding: 4px; border: 1px solid #e4e4e1; border-radius: 24px; background: #f2f2ef; }
+.car-curated .car-evidence-switch button { border: 0; border-radius: 20px; padding: 9px 18px; background: transparent; color: var(--car-muted); font: 500 .875rem/1.25 var(--font-system); letter-spacing: -.01em; cursor: pointer; transition: background .15s, color .15s; }
+.car-curated .car-evidence-switch button[aria-pressed="true"] { background: #282a2b; color: #fff; }
+.car-curated .car-evidence-stage { padding: clamp(18px, 3vw, 36px); border: 1px solid var(--car-card-border); border-radius: 24px; background: #fff; box-shadow: var(--car-card-shadow); }
+.car-curated .car-evidence-scroll { min-width: 0; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #c6c6c2 transparent; border-radius: 12px; }
+.car-curated .car-evidence-image { display: block; overflow: hidden; border: 1px solid #e7e7e5; border-radius: 12px; background: #fff; cursor: zoom-in; }
+.car-curated .car-evidence-image img { display: block; width: 100%; height: auto; }
+.car-curated .car-evidence-crop { position: relative; }
+.car-curated .car-evidence-crop img { position: absolute; max-width: none; height: auto; }
+.car-curated .car-mobile-hint { display: none; }
+.car-curated .car-decision { margin-top: 64px; padding-top: 40px; border-top: 1px solid #e9e9e7; }
+.car-curated .car-decision h3 { margin: 0 0 20px; color: var(--car-ink); font-size: 1.25rem; line-height: 1.35; font-weight: 600; letter-spacing: -.025em; }
+.car-curated .car-decision .car-evidence { margin-top: 28px; }
+.car-curated .car-context-note { margin: 20px 0 0; color: var(--car-muted); font-size: .875rem; line-height: 1.65; }
+.car-curated .car-match-pair { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); grid-template-rows: auto auto; align-items: start; gap: 0 28px; margin-top: 36px; }
+.car-curated .car-match-figure { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+.car-curated .car-match-figure figcaption { margin: 0 0 24px; }
+.car-curated .car-match-figure figcaption h3 { margin: 0 0 12px; color: var(--car-ink); font-size: 1.25rem; line-height: 1.35; letter-spacing: -.025em; }
+.car-curated .car-match-figure figcaption p { margin: 0; color: var(--car-copy); font-size: 1rem; line-height: 1.65; letter-spacing: -.01em; }
+.car-curated .car-match-stage { align-self: start; padding: 18px; border: 1px solid var(--car-card-border); border-radius: 24px; background: #fff; box-shadow: var(--car-card-shadow); }
+.car-curated .car-match-scroll { overflow-x: auto; scrollbar-width: thin; scrollbar-color: #c6c6c2 transparent; border-radius: 12px; }
+.car-curated .car-match-image { display: block; width: 100%; border: 1px solid #e7e7e5; border-radius: 12px; cursor: zoom-in; }
+.car-curated .car-demo { margin-top: 32px; }
+.car-curated .car-demo summary { width: fit-content; color: var(--car-copy); font-size: .9375rem; line-height: 1.6; cursor: pointer; }
+.car-curated .car-demo[open] summary { margin-bottom: 20px; }
+.car-curated .car-demo .car-media { margin: 0; }
+.car-curated .car-demo .car-video { overflow: hidden; border: 1px solid var(--car-card-border); border-radius: 24px; background: #fff; box-shadow: var(--car-card-shadow); }
+.car-curated .case-study-ending h2 { color: var(--car-ink); font-weight: 600; }
+.car-curated .car-check-story { margin-top: 48px; }
+.car-curated .car-check-decision + .car-check-decision { margin-top: 64px; padding-top: 40px; border-top: 1px solid #e9e9e7; }
+.car-curated .car-check-step { margin: 0 0 12px; color: var(--car-muted); font-size: .875rem; line-height: 1.5; }
+.car-curated .car-check-decision h3 { margin: 0 0 20px; color: var(--car-ink); font-size: 1.375rem; font-weight: 600; line-height: 1.3; letter-spacing: -.025em; }
+.car-curated .car-check-figure { margin: 28px 0 0; container-type: inline-size; }
+.car-curated .car-check-figure-scroll { overflow-x: auto; border: 1px solid var(--car-card-border); border-radius: 20px; background: #fcfbf9; scrollbar-width: thin; scrollbar-color: #c6c6c2 transparent; }
+.car-curated .car-check-figure-scroll a { display: block; cursor: zoom-in; }
+.car-curated .car-check-figure img { display: block; width: 100%; height: auto; }
+.car-curated .car-check-figure figcaption { margin-top: 14px; color: var(--car-muted); font-size: .9375rem; line-height: 1.6; }
+.car-curated .car-check-switch { margin-top: 28px; margin-bottom: 20px; }
+.car-curated .car-check-explanation { min-height: 5em; margin: 0; color: var(--car-copy); font-size: 1rem; line-height: 1.65; letter-spacing: -.01em; }
+.car-curated .car-check-detail .car-check-figure { margin-top: 20px; }
+.car-curated .car-check-full-view { display: inline-block; margin-top: 32px; color: var(--car-copy); font-size: .9375rem; line-height: 1.6; text-decoration: underline; text-underline-offset: 4px; }
+.car-curated .car-check-mobile-hint { display: none; }
+.car-curated .car-comparison-story .car-check-explanation { min-height: 3.3em; }
+.car-curated .car-comparison-figure > figcaption { font-size: .8125rem; }
+.car-curated .car-evidence-compact { margin-top: 24px; }
+.car-curated .car-evidence-compact > .car-check-figure { margin-top: 0; }
+.car-curated .car-evidence-details { margin-top: 20px; padding-top: 16px; border-top: 1px solid #e9e9e7; }
+.car-curated .car-evidence-details > summary { width: fit-content; color: var(--car-copy); font-size: .9375rem; line-height: 1.5; cursor: pointer; }
+.car-curated .car-evidence-details > summary::marker { color: var(--car-muted); }
+.car-curated .car-evidence-details > summary:focus-visible { outline: 2px solid var(--car-ink); outline-offset: 5px; }
+.car-curated .car-evidence-details-body { margin-top: 20px; }
+.car-curated .car-evidence-details .car-check-switch { margin: 0 auto 16px; }
+.car-curated .car-evidence-details .car-check-explanation { min-height: 0; }
+.car-curated .car-evidence-details .car-check-full-view { margin-top: 16px; }
+@container (max-width: 900px) {
+  .car-curated .car-check-figure-scroll a { min-width: 900px; }
+  .car-curated .car-check-mobile-hint { display: block; margin-top: 4px; font-size: .8125rem; }
+}
+@media (max-width: 700px) {
+  .car-curated .car-match-pair { grid-template-columns: 1fr; gap: 36px; }
+  .car-curated .car-match-figure { display: block; grid-row: auto; width: 100%; justify-self: stretch; }
+  .car-curated .car-match-figure figcaption { min-height: 0; margin-bottom: 20px; }
+}
+@media (max-width: 600px) {
+  .car-curated.car-story .car-hero.project-hero-compact h1 { font-size: 2.25rem; }
+  .car-curated .car-chapter { margin-top: 76px; }
+  .car-curated .car-copy { font-size: 1.0625rem; line-height: 1.65; }
+  .car-curated .car-brief > div { grid-template-columns: 1fr; gap: 8px; padding-block: 18px; }
+  .car-curated .car-brief dd { font-size: 1.0625rem; }
+  .car-curated .car-feature-overview ul { grid-template-columns: 1fr; gap: 12px; }
+  .car-curated .car-feature-overview a { gap: 6px; padding: 18px 20px; }
+  .car-curated .car-problem-points ul { grid-template-columns: 1fr; gap: 16px; }
+  .car-curated .car-problem-points li:nth-child(n) { padding: 28px; border-radius: 20px; }
+  .car-curated .car-problem-points .car-problem-stat { font-size: 2.5rem; }
+  .car-curated .car-evidence-stage,
+  .car-curated .car-match-stage { padding: 12px; border-radius: 20px; }
+  .car-curated .car-evidence-switch button { padding: 9px 14px; }
+  .car-curated .car-evidence-image { min-width: 620px; }
+  .car-curated .car-mobile-hint { display: block; margin-top: 8px; font-size: .8125rem; }
+  .car-curated .car-match-figure > .car-mobile-hint { color: var(--car-muted); line-height: 1.6; }
+  .car-curated .car-match-figure-summary .car-match-image { min-width: 420px; }
+  .car-curated .car-match-figure-recommendation .car-match-image { min-width: 560px; }
+  .car-curated .car-decision { margin-top: 44px; padding-top: 28px; }
+  .car-curated .car-demo .car-video { border-radius: 20px; }
+  .car-curated .car-check-story { margin-top: 36px; }
+  .car-curated .car-check-decision + .car-check-decision { margin-top: 44px; padding-top: 28px; }
+  .car-curated .car-check-explanation { min-height: 0; }
+  .car-curated .car-comparison-story .car-check-explanation { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .car-curated .car-evidence-switch button { transition: none; }
+}

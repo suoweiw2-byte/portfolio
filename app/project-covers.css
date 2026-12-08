@@ -1,0 +1,87 @@
+/* Compact folder cards keep the original project interfaces in one preview. */
+.project-showcase {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: clamp(175px, 16vw, 215px);
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--work-preview);
+}
+.project-showcase::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#ffffff40 .7px, transparent .7px);
+  background-size: 16px 16px;
+  opacity: .5;
+}
+.showcase-window {
+  position: absolute;
+  overflow: hidden;
+  left: 13%;
+  top: 16px;
+  width: 74%;
+  height: calc(100% + 32px);
+  border: 1px solid #ffffffd9;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 12px 32px -10px #241b3d32;
+  transition: transform 420ms var(--motion-ease), box-shadow 420ms ease;
+  transform-origin: 50% 40%;
+}
+.showcase-srd .showcase-window { width: 76%; left: 12%; }
+.showcase-car .showcase-window { width: 76%; left: 12%; }
+.showcase-window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 20px;
+  padding: 0 9px;
+  border-bottom: 1px solid #00000006;
+  color: #89878f;
+  background: #fafafa;
+  font-size: 7px;
+}
+.showcase-window-controls { display: flex; gap: 4px; }
+.showcase-window-controls i { width: 4px; height: 4px; border-radius: 50%; background: #d3d1d8; }
+.showcase-window-corner { font-size: 9px; }
+.showcase-screenshot { display: block; width: 100%; height: calc(100% - 20px); object-fit: cover; object-position: 50% 44%; }
+.showcase-srd .showcase-screenshot { object-position: 50% 0%; }
+.showcase-car .showcase-screenshot { object-position: 50% 38%; }
+.work-entry-link:is(:hover, :focus-visible) .showcase-window { transform: translateY(-4px) scale(1.012); box-shadow: 0 16px 35px -8px #241b3d40; }
+/* Home covers share one frame: a warm panel with the interface inset and cropped from the top. */
+.showcase-minimal { width: 100%; height: auto; aspect-ratio: 16 / 10; padding: clamp(18px, 2.4vw, 32px) clamp(18px, 2.4vw, 32px) 0; overflow: hidden; border-radius: 14px; background: #efeee8; }
+.showcase-minimal::before { display: none; }
+.showcase-minimal .showcase-screenshot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+  border: 1px solid #e3e2dc;
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 0 10px 30px -14px #241b3d33;
+  transition: transform 420ms var(--motion-ease);
+}
+/* The ranked list is wider than the frame, so it sits fully visible as a floating card. */
+.showcase-clips.showcase-minimal { display: flex; align-items: center; padding-bottom: clamp(18px, 2.4vw, 32px); }
+.showcase-clips.showcase-minimal .showcase-screenshot { height: auto; border-bottom: 1px solid #e3e2dc; border-radius: 8px; }
+@media (max-width: 760px) {
+  .project-showcase { height: 175px; }
+  .showcase-window { width: 106%; left: 5%; height: auto; border-radius: 6px; }
+  .showcase-srd .showcase-window { width: 111%; left: 5%; }
+  .showcase-car .showcase-window { width: 116%; left: 5%; }
+  .showcase-window-bar { height: 15px; font-size: 6px; }
+  .showcase-screenshot { height: auto; }
+  .showcase-minimal { height: auto; padding: 14px 14px 0; border-radius: 10px; }
+  .showcase-minimal .showcase-screenshot { width: 100%; height: 100%; border-radius: 6px 6px 0 0; }
+  .showcase-clips.showcase-minimal { padding-bottom: 14px; }
+  .showcase-clips.showcase-minimal .showcase-screenshot { height: auto; border-radius: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase-window { transition: none; }
+  .work-entry-link:is(:hover, :focus-visible) .showcase-window { transform: none; }
+  .work-entry-link:is(:hover, :focus-visible) .showcase-minimal .showcase-screenshot { transform: none; }
+}

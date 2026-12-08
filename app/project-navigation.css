@@ -1,0 +1,35 @@
+.project-reading-layout .project-top-navigation { position: sticky; top: 0; z-index: 30; transition: transform .22s ease; }
+.project-reading-layout .project-top-navigation[data-hidden="true"] { transform: translateY(-110%); }
+.project-reading-layout .header { position: relative; top: auto; height: 96px; border: 0; background: #fff; backdrop-filter: none; box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax); }
+.project-reading-layout .header nav a { color: #6b7278; font-size: 16px; }
+.project-reading-layout .project-position { position: fixed; bottom: 24px; left: clamp(24px, 2.5vw, 64px); z-index: 40; font-size: 13px; }
+.project-reading-layout .project-position button { display: flex; align-items: center; gap: 14px; min-height: 44px; padding: 8px 0; border: 0; border-radius: 0; background: #fff; color: #747a80; cursor: pointer; font: inherit; }
+.project-reading-layout .project-position-back { display: none; }
+.project-reading-layout .project-position-number { color: #858b90; font-variant-numeric: tabular-nums; }
+.project-reading-layout #project-chapter-menu { position: absolute; bottom: calc(100% + 8px); left: 0; width: 220px; padding: 8px; border: 1px solid #e7e7e7; border-radius: 6px; background: #fff; box-shadow: 0 8px 32px #0000000d; max-height: min(420px, 70dvh); overflow-y: auto; }
+.project-reading-layout #project-chapter-menu a { display: flex; gap: 16px; align-items: center; min-height: 42px; padding: 8px 12px; border-radius: 3px; }
+.project-reading-layout #project-chapter-menu a span { color: #858b90; font-size: 11px; }
+.project-reading-layout #project-chapter-menu[data-open="false"] { display: none; }
+.project-reading-layout #project-chapter-menu a:hover, .project-reading-layout #project-chapter-menu a[aria-current] { background: #f3f4f4; }
+@media (min-width: 1280px) {
+  .project-reading-layout .project-position { bottom: 40px; width: 164px; font-size: 17px; }
+  .project-reading-layout .project-position[data-reading="false"] { visibility: hidden; pointer-events: none; }
+  .project-reading-layout .project-position button { display: none; }
+  .project-reading-layout .project-position-back { display: inline-block; padding: 3px 8px; margin-bottom: 26px; background: #f1f2f3; color: #737a81; border-radius: 3px; line-height: 1.6; }
+  .project-reading-layout #project-chapter-menu, .project-reading-layout #project-chapter-menu[data-open="false"] { display: block; position: static; width: auto; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; max-height: calc(100dvh - 160px); overflow-y: auto; }
+  .project-reading-layout #project-chapter-menu a { padding: 10px 0; min-height: 44px; color: #91979c; line-height: 1.5; }
+  .project-reading-layout #project-chapter-menu a:hover, .project-reading-layout #project-chapter-menu a[aria-current] { background: transparent; color: #292e32; }
+}
+
+/* Reading frame and navigation based on Crossover Car. */
+.project-reading-layout { background: #fff; color: #25282b; font-family: var(--font-geist), "Helvetica Neue", Arial, sans-serif; }
+.project-reading-layout .site { max-width: none; padding-inline: clamp(24px, 2.5vw, 64px); padding-bottom: 64px; }
+.project-reading-layout :is(a, button):focus-visible { outline: 2px solid #25282b; outline-offset: 5px; }
+@media (max-width: 600px) {
+  .project-reading-layout .header { height: 76px; }
+  .project-reading-layout .header nav a { font-size: 12px; }
+  .project-reading-layout .project-position { bottom: max(12px, env(safe-area-inset-bottom)); left: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-reading-layout .project-top-navigation { transition: none; }
+}

@@ -1,0 +1,46 @@
+/* About, layout A: one large sentence with the portrait set inline, then a calm row of cards. Light like the hero, but left-aligned and typographic instead of orbital. */
+html:has(#about:target) { scroll-padding-top: 88px; }
+.about-a { margin-top: 112px; padding-bottom: 24px; scroll-margin-top: 88px; color: #192a42; }
+.about-a-label { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid #e2e1da; color: #656965; font-size: 12px; letter-spacing: .09em; text-transform: uppercase; }
+.about-a-label > span:last-child span { color: #b67d2b; }
+html body.apple-typography .about-a-big { max-width: 15.5em; margin: 56px 0 0; font-size: clamp(2.375rem, 5.6vw, 5.25rem); line-height: 1.1; }
+.about-a-muted { color: #8e958e; }
+.about-a-pill { display: inline-block; width: 1.8em; height: .92em; margin: 0 .06em .08em; overflow: hidden; vertical-align: middle; border-radius: 999px; background: #efeee8; }
+.about-a-pill img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.about-a-planet { display: inline-block; width: .8em; height: auto; margin: 0 .04em .1em; vertical-align: middle; }
+.about-a-big .u { color: #315d46; background: linear-gradient(transparent 74%, #cfe3d4 74%, #cfe3d4 92%, transparent 92%); }
+.about-a-row { display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr; gap: 16px; margin-top: 64px; }
+.about-a-meta { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding-right: 8px; }
+html body.apple-typography .about-a-meta p { margin: 0; color: #4f5859; font-size: 16px; line-height: 1.6; }
+.about-a-meta ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+html body.apple-typography .about-a-meta li { padding: 5px 11px; border: 1px solid #e2e1da; border-radius: 999px; background: #fff; font-size: 13px; }
+.about-a-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 250px; padding: 20px; border: 1px solid #e2e1da; border-radius: 18px; background: #fff; color: inherit; text-align: left; font: inherit; transition: transform 300ms ease, box-shadow 300ms ease; }
+a.about-a-card:hover, button.about-a-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px #2631280f; }
+.about-a-card:focus-visible, .about-a-chips button:focus-visible { outline: 2px solid #315d46; outline-offset: 3px; }
+.about-a-k { display: flex; align-items: center; gap: 7px; color: #656965; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; }
+html body.apple-typography .about-a-title { display: flex; justify-content: space-between; font-size: 19px; font-weight: 500 !important; }
+.about-a-card small { color: #656965; font-size: 13px; line-height: 1.5; }
+.about-a-film { cursor: pointer; }
+.about-a-poster { position: relative; display: block; height: 118px; overflow: hidden; border-radius: 10px; background: #15181b; }
+.about-a-poster img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .85; transition: scale .5s ease, opacity .5s ease; }
+.about-a-film:hover .about-a-poster img { scale: 1.04; opacity: 1; }
+.about-a-play { position: absolute; top: 50%; left: 50%; translate: -50% -50%; display: grid; place-items: center; width: 42px; height: 42px; padding-left: 3px; border: 1px solid #fff8; border-radius: 50%; background: #fff3; backdrop-filter: blur(6px); color: #fff; font-size: 12px; }
+.about-a-dur { position: absolute; right: 8px; bottom: 8px; padding: 2px 5px; border-radius: 3px; background: #0009; color: #fff; font-size: 11px; }
+.about-a-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.about-a-chips button { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 8px; border: 1px solid #e2e1da; border-radius: 999px; background: #fff; color: #192a42; font: inherit; font-size: 13px; cursor: pointer; }
+.about-a-chips button i { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset -3px -3px #192a4225; }
+.about-a-chips button[aria-pressed="true"] { background: #192a42; border-color: #192a42; color: #fff; }
+.about-a-desc { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
+.about-a-hire { justify-content: space-between; background: #e6eee7; border-color: transparent; }
+.about-a-hire .about-a-k i { width: 7px; height: 7px; border-radius: 50%; background: #315d46; }
+html body.apple-typography .about-a-hire strong { font-family: var(--font-display) !important; font-size: 28px; font-weight: 400 !important; line-height: 1.08; letter-spacing: -.02em; }
+.about-a-btn { align-self: flex-start; padding: 9px 16px; border-radius: 999px; background: #315d46; color: #fff; font-size: 14px; }
+@media (max-width: 1020px) { .about-a-row { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) {
+  .about-a { margin-top: 72px; }
+  .about-a-label { font-size: 10px; }
+  html body.apple-typography .about-a-big { margin-top: 32px; }
+  .about-a-row { grid-template-columns: minmax(0, 1fr); margin-top: 36px; }
+  .about-a-card { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .about-a-card, .about-a-poster img { transition: none; } a.about-a-card:hover, button.about-a-card:hover { transform: none; } }

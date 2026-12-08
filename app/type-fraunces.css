@@ -1,0 +1,15 @@
+/* Type system v2: Fraunces for display, Inter for everything else (replaces the OS fallback, which showed Segoe UI on Windows). */
+@font-face { font-family: "Fraunces Display"; src: url("/fonts/Fraunces.woff2") format("woff2"); font-style: normal; font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Fraunces Display"; src: url("/fonts/Fraunces-Italic.woff2") format("woff2"); font-style: italic; font-weight: 300 700; font-display: swap; }
+html:root {
+  --font-system: "Inter Project", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-display: "Fraunces Display", Georgia, "Times New Roman", serif;
+}
+html body.apple-typography :is(h1, h1 *, .work-index-heading h2, .work-entry h3, #about-title, #about-title *, .orbit-card strong, #__display) {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  letter-spacing: -.02em !important;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+}
+html body.apple-typography :is(.orbit-hero-core h1 span, .about-a-big .u, #__display) { font-style: italic; }
+html body.apple-typography :is(.about-a-pill, .about-a-planet, #__display) { font-style: normal; }

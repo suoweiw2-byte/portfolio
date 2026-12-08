@@ -1,0 +1,22 @@
+/* Type system: Fraunces for headlines, Inter for everything else.
+   Loaded last so it overrides apple-typography.css and refine.css.
+   To undo, remove the import in layout.tsx (or restore layout.backup-before-fraunces.tsx). */
+:root {
+  --font-system: "Inter Project", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+}
+
+body.apple-typography { font-feature-settings: "cv11", "ss01"; }
+
+/* Headlines. The id inside :is() keeps these above the older !important rules. */
+html body.apple-typography :is(h1, h1 *, .work-index-heading h2, .work-entry h3, #about-title, #about-title *, #__display) {
+  font-family: var(--font-display) !important;
+  font-optical-sizing: auto;
+  font-weight: 400 !important;
+  letter-spacing: -.02em !important;
+}
+html body.apple-typography :is(.work-entry h3, #__display) { font-weight: 500 !important; letter-spacing: -.015em !important; }
+html body.apple-typography :is(.orbit-hero-core h1, #__display) { line-height: 1 !important; }
+
+/* The green second line reads as a spoken aside. */
+html body.apple-typography :is(.orbit-hero-core h1 span, #about-title > span, #__display) { font-style: italic; }
