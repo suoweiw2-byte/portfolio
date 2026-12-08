@@ -357,7 +357,6 @@ html body.apple-typography .nba-story :is(.nba-chart :is(.nba-pm-num, .nba-seat-
 .nba-chart .nba-cal-stat { font-size: 40px; }
 .nba-chart .nba-seat-figure { font-size: 44px; }
 .nba-chart .nba-endlabel .nba-endlabel-num { font-size: 30px; }
-.nba-chart .nba-unit-share .nba-unit-pct { font-size: 26px; }
 .nba-slot.is-left .nba-figure { font-size: clamp(5rem, 10vw, 9.5rem); line-height: .82; letter-spacing: -.02em; }
 .nba-chart :is(.nba-axis text, .nba-gtick, .nba-tier-tick) { fill: var(--mut); font-size: 13px; }
 /* Dotted guides instead of hairline grids. */
@@ -412,6 +411,35 @@ html body.apple-typography .nba-story :is(.nba-chart :is(.nba-pm-num, .nba-seat-
 html body.apple-typography .nba-story .nba-chart :is(.nba-cd-who, .nba-cd-tick, .nba-cd-src, .nba-cd-flag text) { font-family: var(--font-cond) !important; }
 html body.apple-typography .nba-story .nba-chart .nba-cd-who { font-weight: 700 !important; }
 
+/* Step 4: team abbreviations under every dot, callouts for the exceptions. */
+.nba-chart .nba-unit-abbr { font-size: 9px; letter-spacing: -.01em; fill: var(--mut); font-family: var(--font-cond); font-weight: 600; font-variation-settings: "wdth" 75; }
+.nba-chart .nba-unit-abbr.is-hot { fill: var(--ink); font-weight: 700; }
+.nba-chart .nba-unit-pct { font-size: 30px; fill: var(--acc); }
+.nba-chart .nba-unit-share { font-size: 12.5px; fill: var(--sub); }
+.nba-unit-call path { stroke: var(--ink); stroke-width: 1.2; }
+.nba-chart .nba-unit-call text { font-size: 13px; font-weight: 700; fill: var(--ink); font-family: var(--font-cond); font-variation-settings: "wdth" 80; }
+.nba-chart .nba-unit-call.is-acc text { fill: var(--acc); }
+html body.apple-typography .nba-story .nba-chart :is(.nba-unit-abbr, .nba-unit-call text) { font-family: var(--font-cond) !important; }
+
+/* Step 10: who is in the seats */
+.nba-fans rect.is-off { fill: none; stroke: var(--mut); stroke-width: 1.2; opacity: .5; }
+.nba-fans-row.is-ink rect.is-on { fill: var(--ink); }
+.nba-fans-row.is-acc rect.is-on { fill: var(--acc); }
+.nba-fans-row.is-mut rect.is-on { fill: var(--mut); opacity: .7; }
+.nba-fans-rule { stroke: var(--ink); stroke-width: 1; opacity: .2; }
+.nba-chart .nba-fans-head { font-size: 13px; fill: var(--sub); text-transform: uppercase; letter-spacing: .08em; }
+.nba-chart .nba-fans-name { font-size: 26px; fill: var(--ink); text-transform: uppercase; }
+.nba-chart .is-acc .nba-fans-name { fill: var(--acc); }
+.nba-chart .is-mut .nba-fans-name { fill: var(--sub); }
+.nba-chart .nba-fans-who { font-size: 13px; fill: var(--sub); }
+.nba-chart .nba-fans-note { font-size: 13px; fill: var(--ink); }
+.nba-chart .is-acc .nba-fans-note { fill: var(--acc); font-weight: 600; }
+.nba-chart .nba-fans-src { font-size: 12px; fill: var(--mut); text-transform: uppercase; letter-spacing: .06em; }
+.nba-chart :is(.nba-fans-head, .nba-fans-name, .nba-fans-src) { font-family: var(--font-cond); font-weight: 600; font-variation-settings: "wdth" 80; }
+.nba-chart .nba-fans-name { font-weight: 700; }
+html body.apple-typography .nba-story .nba-chart :is(.nba-fans-head, .nba-fans-name, .nba-fans-src) { font-family: var(--font-cond) !important; }
+html body.apple-typography .nba-story .nba-chart .nba-fans-name { font-weight: 700 !important; }
+
 @media (max-width: 760px) {
   .nba-chart { width: 100vw; height: 56svh; top: 45%; }
   .nba-chart .nba-narrow-only { display: inline; }
@@ -425,6 +453,11 @@ html body.apple-typography .nba-story .nba-chart .nba-cd-who { font-weight: 700 
   .nba-chart .nba-map-abbr { display: none; }
   .nba-chart .nba-slope-count { font-size: 72px; }
   .nba-chart .nba-pm-num { font-size: 120px; }
+  .nba-chart .nba-fans-name { font-size: 28px; }
+  .nba-chart :is(.nba-fans-head, .nba-fans-who, .nba-fans-note) { font-size: 22px; }
+  .nba-chart .nba-fans-who { display: none; }
+  .nba-chart .nba-unit-pct { font-size: 34px; }
+  .nba-chart .nba-unit-call text { font-size: 26px; }
   .nba-chart :is(.nba-pm-cap, .nba-pm-head) { font-size: 24px; }
   .nba-chart :is(.nba-pm-team, .nba-pm-val) { font-size: 26px; }
   .nba-pm-bar { stroke-width: 12; }
@@ -434,8 +467,7 @@ html body.apple-typography .nba-story .nba-chart .nba-cd-who { font-weight: 700 
   .nba-chart :is(.nba-tier-mean-label, .nba-unit-name, .nba-unit-share, .nba-tier-tick) { font-size: 22px; }
   .nba-chart .nba-tier-gap { font-size: 30px; }
   .nba-chart .nba-tier-axis-title { font-size: 18px; }
-  .nba-chart .nba-unit-share .nba-unit-pct { font-size: 26px; }
-  .nba-chart .nba-tier-n { display: none; }
+    .nba-chart .nba-tier-n { display: none; }
   .nba-chart .nba-unit-key { font-size: 18px; }
   .nba-chart :is(.nba-slope-label, .nba-slope-head, .nba-slope-tick, .nba-seat-sub, .nba-cal-day, .nba-cal-month, .nba-cal-label, .nba-lane-who, .nba-lane-small, .nba-lane-tick) { font-size: 20px; }
   .nba-chart :is(.nba-seat-season, .nba-lane-note) { font-size: 22px; }

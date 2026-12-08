@@ -61,7 +61,7 @@ export default function NbaAttendancePage() {
                 <li><span>Wins and crowds</span><p>Within each season, the correlation between wins and average attendance was 0.32, 0.22 and 0.56; only 2025–26 was statistically significant. Across all three seasons, 10 more wins went with about 345 more fans a game (a least-squares line through all 90 team-seasons). The story also counts arenas at 99% of capacity or more, because raw attendance partly reflects arena size.</p></li>
                 <li><span>Same team, next season</span><p>I compared each team with itself from one season to the next, 60 comparisons in all. A team counts as improved when it won more games than the season before, which happened 29 times.</p></li>
                 <li><span>Map and calendar</span><p>Metro populations come from the U.S. Census Bureau’s Vintage 2025 estimates (July 1, 2025) and, for Toronto, Statistics Canada. The Pistons calendar uses Basketball-Reference’s game log for crowds and records, the NBA’s official game books for sellouts and the team’s published promotion schedule for giveaways and theme nights.</p></li>
-                <li><span>Interviews</span><p>Galen Trail, professor emeritus at Seattle University, on fan identification and behavior (Zoom). Christina Seppala, senior director of group ticket sales for the Denver Nuggets (email). Bryce Oberhauser-Lim, ticket sales for the Golden State Warriors (Zoom).</p></li>
+                <li><span>Interviews</span><p>Galen Trail, professor emeritus at Seattle University, on fan loyalty, casual fans and giveaways (Zoom); he also shared slides of his sport consumer behavior models. The fan-segment graphic in step 10 illustrates his account; it is not measured. Christina Seppala, senior director of group ticket sales for the Denver Nuggets (email). Bryce Oberhauser-Lim, ticket sales for the Golden State Warriors (Zoom).</p></li>
               </ol>
             </section>
 
@@ -83,7 +83,7 @@ export default function NbaAttendancePage() {
               <p className="nba-kicker">Reflection</p>
               <h2 id="nba-reflection">The better question was what the number measures.</h2>
               <p>I started by asking whether winning raises attendance. The data kept pointing somewhere else: half the league was already at the ceiling, and the most stable team in the chart was stable because its arena was full. The interviews turned a weak correlation into a story about ceilings and timing.</p>
-              <p>I kept one pinned stage but let the chart change form with the question: dots for the league-wide pattern, then a map, a ranking, a seat diagram, a slope chart, a game-by-game calendar and a timeline. Where I could, the same dots move from one form to the next, so readers can follow a team from the scatter plot to the map to the ranking. To go further, I would look at resale prices, season-ticket renewals and scanned attendance, the places where demand above a sellout actually shows up.</p>
+              <p>Each step of the story tests one explanation for the gap between the standings and the stands: city size, arena size, the same team from one season to the next, the night of the week and when tickets are bought. Some held up and some didn’t. To go further, I would look at resale prices, season-ticket renewals and scanned attendance, the places where demand above a sellout actually shows up.</p>
             </section>
 
             <section aria-labelledby="nba-sources">

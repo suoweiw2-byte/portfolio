@@ -14,7 +14,7 @@ const fmt = (n: number) => n.toLocaleString("en-US");
 const seasonLabel = (s: string) => s.replace("-", "–");
 const millions = (n: number) => `${(n / 1e6).toFixed(n < 1e6 ? 2 : 1)} million`;
 
-type Layout = "intro" | "records" | "guess" | "reveal" | "full" | "map" | "rank" | "seats" | "slope" | "dim" | "calendar" | "timeline" | "demand" | "end";
+type Layout = "intro" | "records" | "guess" | "reveal" | "full" | "map" | "rank" | "seats" | "slope" | "dim" | "fans" | "calendar" | "timeline" | "demand" | "end";
 /* Where the words sit for each step, chosen from the shape of that step's chart:
    band-top / band-bottom: a wide strip above or below a wide chart; dock: a fixed column the chart works beside;
    margin / margin-low: in the empty right margin of a left-heavy chart; bleed: a card over the Pacific of a shifted map;
@@ -22,7 +22,7 @@ type Layout = "intro" | "records" | "guess" | "reveal" | "full" | "map" | "rank"
 type Mode = "center" | "band-top" | "band-bottom" | "dock" | "margin" | "margin-low" | "bleed" | "left" | "right" | "spread";
 type Step = { layout: Layout; mode?: Mode; chartTitle?: string; kicker?: string; title?: string; body?: ReactNode; quote?: { text: string; by: string }; figure?: string; variant?: "card" | "quote" | "closing" };
 
-/* Highlighted words in the text use the same orange as the marks they describe in the chart. */
+/* Highlighted words in the text use the same red as the marks they describe in the chart. */
 const Hl = ({ children }: { children?: ReactNode }) => <mark className="nba-hl">{children}</mark>;
 
 const steps: Step[] = [
@@ -30,78 +30,84 @@ const steps: Step[] = [
   {
     layout: "records", mode: "band-top", kicker: "01 · The records",
     chartTitle: "Every season, the best and worst teams finished about 50 wins apart.",
-    title: "Start with the scoreboard.",
-    body: <>Each dot is one NBA team in one regular season, placed by its wins out of 82: three seasons, 30 teams, 90 dots. The <Hl>best and worst records</Hl> were 47 to 51 wins apart. The dashed line marks a .500 season, 41 wins.</>,
+    title: "On the court, the gap is enormous.",
+    body: <>Each season, the league’s best team finished <Hl>47 to 51 wins</Hl> ahead of its worst. That is three seasons of 30 teams, 90 records in all, from 14 wins to 68. If winning sells tickets, a spread this wide should show up in the stands.</>,
   },
   {
     layout: "guess", mode: "dock", kicker: "02 · Your turn",
     chartTitle: "How much do crowds rise as teams win more? Draw your guess.",
-    title: "Before you see the crowds, make a guess.",
-    body: <>Each team-season will become a dot: its wins across, its average home crowd up. Every line has to pass through the league average, <Hl>41 wins and 18,192 fans</Hl>. Press and drag on the chart to tilt your line, then keep scrolling.</>,
+    title: "So how wide is the gap in the stands?",
+    body: <>Every team’s season will land here as a dot: wins across, average home crowd up. The line starts at the league average, <Hl>41 wins and 18,192 fans</Hl> a game. Tilt it to show how many more fans you think a winning record brings, then scroll on.</>,
   },
   {
     layout: "reveal", mode: "dock", kicker: "03 · The answer",
     chartTitle: "Ten more wins brought about 345 more fans a game.",
-    title: "The real line is almost flat.",
-    body: <>The orange line runs through all 90 team-seasons. Ten more wins went with <Hl>about 345 more fans</Hl> a game, roughly 2% of a typical crowd, and the dots scatter widely around it. In 2024–25 the <Hl>24-win 76ers</Hl> outdrew the <Hl>50-win Clippers</Hl> by more than 3,000 a game.</>,
+    title: "Far narrower than the standings.",
+    body: <>Across all 90 seasons, ten more wins went with <Hl>about 345 more fans</Hl> a game, roughly 2% of a typical crowd, and the dots scatter widely around that line. In 2024–25 the <Hl>24-win 76ers</Hl> outdrew the <Hl>50-win Clippers</Hl> by more than 3,000 a game. One reason the line stays so flat: a crowd can grow only as far as its arena allows.</>,
   },
   {
     layout: "full", mode: "margin-low", kicker: "04 · Full houses",
     chartTitle: "The more a team won, the more often its arena was full.",
-    title: "Winning showed up mostly as full arenas.",
-    body: <>Raw crowds also reflect arena size, so count something else: how often a team filled at least 99% of its seats. Under 30 wins, <Hl>24%</Hl> of team-seasons did. With 50 wins or more, <Hl>72%</Hl> did.</>,
+    title: "Winning shows up as sellouts.",
+    body: <>Arenas hold anywhere from under 17,000 fans to nearly 21,000, so a raw crowd says as much about the building as the team. Count full arenas instead, at least 99% of seats. Teams under 30 wins managed it in <Hl>24%</Hl> of their seasons; teams with 50 or more, in <Hl>72%</Hl>. The exceptions cut both ways: the 17-win Jazz filled their arena, while the 68-win Thunder, the league’s best team, fell just short.</>,
   },
   {
     layout: "map", mode: "bleed", kicker: "05 · Where the crowds are",
     chartTitle: "Big market or small, most arenas were close to full.",
-    title: "City size didn’t decide who filled the seats.",
-    body: <>Each circle is a home arena in 2025–26, sized by its metro area’s population and colored by how full it was. <Hl>New Orleans</Hl>, the smallest market at under a million people, filled 98% of its seats. The emptiest arena, at 79%, was in <Hl>Washington</Hl>, a metro area of 6.5 million.</>,
+    title: "A big city didn’t guarantee a full arena.",
+    body: <>If population filled seats, the largest markets would lead. They didn’t. <Hl>New Orleans</Hl>, the smallest NBA market at under a million people, filled 98% of its arena in 2025–26. The emptiest arena, at 79%, belonged to <Hl>Washington</Hl>, a metro area of 6.5 million.</>,
   },
   {
     layout: "rank", mode: "right", kicker: "06 · The ceiling",
     chartTitle: "13 teams were at the ceiling, whatever their record.",
-    title: "Many arenas had no room left to grow.",
-    body: <>Ranked by how full they were in 2025–26, <Hl>13 of 30 teams</Hl> reported crowds at 99% of capacity or more, the 26-win Mavericks among them. Across all three seasons, 45 of 90 team-seasons reached that mark. Once a building sells out, the published number has nowhere left to go.</>,
+    title: "Nearly half the league had no room to grow.",
+    body: <>In 2025–26, <Hl>13 of 30 teams</Hl> reported crowds at 99% of capacity or more, including the Mavericks, who won 26 games. Over three seasons, 45 of 90 team-seasons reached that mark. Once an arena sells out, its attendance figure stops climbing, however many more games the team wins. “It’s an organizational constraint,” said Galen Trail, who studies sports fans. “Their stadium is not big enough.”</>,
   },
   {
     layout: "seats", mode: "left", kicker: "07 · Golden State",
     chartTitle: "The Warriors’ crowd never moved.",
-    title: "One number, three different seasons.", figure: "18,064",
-    body: <>46, 48, then 37 wins, and every season the same crowd: <Hl>all 18,064 seats</Hl> at Chase Center. For the Warriors, announced attendance counts tickets sold, said Bryce Oberhauser-Lim, who works in the team’s ticket sales. The number scanned at the door varies from game to game.</>,
+    title: "Three seasons, one number.", figure: "18,064",
+    body: <>The Warriors won 46 games, then 48, then 37. Their announced crowd never changed: <Hl>18,064 a game</Hl>, every seat at Chase Center. That figure counts tickets sold, said Bryce Oberhauser-Lim, who works in the team’s ticket sales; the number scanned at the door changes from game to game.</>,
   },
   {
     layout: "slope", mode: "margin", kicker: "08 · Same team, next season",
     chartTitle: "29 better seasons, only 14 bigger crowds.",
-    title: "Winning more didn’t reliably fill more seats.",
-    body: <>29 times, a team won more games than the season before. Its average crowd <Hl>rose 14 times</Hl>, fell 13 times and didn’t move twice. Four of the 14 rises were smaller than 50 fans a night.</>,
+    title: "A better record, a coin flip in the stands.",
+    body: <>Comparing each team with itself takes city and arena out of the picture. <Hl>29 times</Hl>, a team won more games than the season before. Its average crowd grew 14 times, shrank 13 times and held steady twice. Charlotte added 25 wins and 1,546 fans a game; Philadelphia added 21 wins and lost 848.</>,
   },
   {
     layout: "dim", mode: "spread", variant: "quote", kicker: "09 · Attachment isn’t attendance",
     quote: { text: "The truly loyal fans live and die with the team.", by: "Galen Trail, professor emeritus, Seattle University" },
-    body: <>But devotion doesn’t always turn into a ticket. Trail separates how attached fans feel from how often they show up: distance and cost can keep even devoted fans away.</>,
+    body: <>Why would a better record leave so many crowds flat? Trail, a professor emeritus who studies sport consumer behavior, starts with who fills the seats. Loyal fans keep coming through losing seasons. But feeling loyal isn’t the same as buying a ticket: cost, distance and time can keep even devoted fans at home.</>,
   },
   {
-    layout: "calendar", mode: "band-bottom", kicker: "10 · One season, night by night",
+    layout: "fans", mode: "margin", kicker: "10 · Who is in the seats",
+    chartTitle: "Winning moves some of the crowd, not all of it.",
+    title: "Only part of a crowd follows the scoreboard.",
+    body: <>Trail sorts the people in an arena by what brings them there. Loyal fans <Hl>stick with the team</Hl> whether it wins or loses. Casual fans swing: when the team loses, “they go to fewer games,” he said, and when it wins they may come as often as loyal fans. Some people in the seats aren’t fans at all, like clients and coworkers invited to a suite. Only the middle group follows the record, which helps explain why winning moves the count at the margins.</>,
+  },
+  {
+    layout: "calendar", mode: "band-bottom", kicker: "11 · One season, night by night",
     chartTitle: "In Detroit, weekend games sold out far more often.",
-    title: "A winning season, one game at a time.",
-    body: <>The Pistons won 60 games in 2025–26 and sold out 18 of their 40 home games in Detroit. Friday-to-Sunday games sold out <Hl>12 of 17 times</Hl>; Monday-to-Thursday games, 6 of 23. Giveaway nights sold out 6 of 14, about the same rate as nights with no promotion, 6 of 12.</>,
+    title: "A 60-win season, sold out mostly on weekends.",
+    body: <>The Pistons won 60 games in 2025–26, yet sold out only 18 of 40 home games in Detroit. Friday-to-Sunday games sold out <Hl>12 of 17 times</Hl>; Monday-to-Thursday games, 6 of 23. Giveaways didn’t change the odds: 6 of 14 giveaway nights sold out, and so did 6 of 12 nights with no promotion. For fans who would come anyway, Trail said, a giveaway is a reward, not a reason to buy.</>,
   },
   {
-    layout: "timeline", mode: "band-top", kicker: "11 · When fans decide",
+    layout: "timeline", mode: "band-top", kicker: "12 · When fans decide",
     chartTitle: "Many tickets are bought before the record is clear.",
-    title: "Two kinds of buyers, two different clocks.",
-    body: <>Groups often book <Hl>weeks or months ahead</Hl>, said Christina Seppala, senior director of group ticket sales for the Denver Nuggets. In Golden State, Oberhauser-Lim said single-game buyers often wait until the <Hl>final 10 to 14 days</Hl>.</>,
+    title: "Much of a crowd is decided early.",
+    body: <>Timing matters as much as the day of the week. Groups often book <Hl>weeks or months ahead</Hl>, said Christina Seppala, senior director of group ticket sales for the Denver Nuggets. Single-game buyers in Golden State often wait until the <Hl>final 10 to 14 days</Hl>, Oberhauser-Lim said. Part of any crowd is committed before a team’s record takes shape.</>,
   },
   {
-    layout: "demand", mode: "left", kicker: "12 · Above the ceiling",
+    layout: "demand", mode: "left", kicker: "13 · Above the ceiling",
     chartTitle: "Demand above a sellout stays invisible.",
-    title: "When the arena is full, demand shows up elsewhere.",
-    body: <>After the Nuggets’ 2023 title, season memberships sold out and groups found fewer seats, Seppala said. In Golden State, demand softened in a weaker season: “we still saw … a very strong demand for tickets, but not as much, so we … kept our ticket pricing flat,” Oberhauser-Lim said.</>,
+    title: "When the arena is full, winning shows up elsewhere.",
+    body: <>Once every seat is sold, extra demand goes somewhere the attendance figure can’t see. After the Nuggets’ 2023 title, season memberships sold out and groups found fewer seats, Seppala said. In Golden State, a weaker season cooled demand without emptying the arena: “we still saw … a very strong demand for tickets, but not as much, so we … kept our ticket pricing flat,” Oberhauser-Lim said.</>,
   },
   {
     layout: "end", variant: "closing",
     title: "So, how much does winning matter?",
-    body: <>Some. But announced attendance is a blunt instrument. It counts tickets, not people, and it stops at the arena walls. To see what winning changes, look at prices, waiting lists and who gets a seat.</>,
+    body: <>Some. Ten more wins meant about 345 more fans a game, and winning teams sold out far more often. But announced attendance counts tickets, not people, and it stops at the arena walls. Winning’s bigger payoff may be slower. Asked what turns a casual fan into a loyal one, Trail said, “If I had to pick one, I’d probably say success.”</>,
   },
 ];
 
@@ -164,15 +170,25 @@ const gapD = (a: number, b: number) => [G_LO, G_HI].map(w =>
   `M${xG(PIVOT_W)} ${yAtt(PIVOT_A)}L${xG(w)} ${yAtt(lineAt(a, w))}L${xG(w)} ${yAtt(lineAt(b, w))}Z`).join("");
 const per10 = (slope: number) => `${slope >= 0 ? "+" : "−"}${fmt(Math.abs(Math.round(slope * 10 / 5) * 5))}`;
 const PHI = find("PHI", "2024-25"), LAC = find("LAC", "2024-25");
-const UNIT_X = 360, UNIT_STEP = 19;
+const UNIT_X = 300, UNIT_STEP = 22;
 const unitPos = (() => {
   const pos = new Map<number, { x: number; y: number }>();
   tierStats.forEach(({ rows }, k) => {
-    [...rows].sort((a, b) => Number(share(b.t) >= 0.99) - Number(share(a.t) >= 0.99) || share(b.t) - share(a.t))
+    [...rows].sort((a, b) => Number(share(b.t) >= 0.99) - Number(share(a.t) >= 0.99) || b.t.wins - a.t.wins || share(b.t) - share(a.t))
       .forEach(({ i }, n) => pos.set(i, { x: UNIT_X + n * UNIT_STEP, y: ROWS_Y[k] }));
   });
   return pos;
 })();
+/* Step 4 callouts: the teams that break the pattern in each row. */
+const UNIT_CALLOUTS: { team: string; season: string; text: string; short?: string; above?: boolean; end?: boolean; wide?: boolean }[] = [
+  { team: "UTA", season: "2024-25", text: "Jazz · 17 wins · 99% full" },
+  { team: "GSW", season: "2025-26", text: "Warriors · 37 wins · 100% full", wide: true },
+  { team: "MEM", season: "2024-25", text: "Grizzlies · 48 wins · 94% full", wide: true },
+  { team: "OKC", season: "2024-25", text: "Thunder · 68 wins, the NBA’s best · 98.7%", short: "Thunder · 68 wins · 98.7%", end: true },
+  { team: "DET", season: "2025-26", text: "Pistons · 60 wins · 96.7%", above: true, wide: true },
+];
+const unitCallouts = UNIT_CALLOUTS.map(c => ({ ...c, i: find(c.team, c.season) }));
+const unitHot = new Set(unitCallouts.map(c => c.i));
 
 /* Hover details: each team-season's rank within its season and its change from the season before. */
 const ordinal = (n: number) => `${n}${n % 10 === 1 && n % 100 !== 11 ? "st" : n % 10 === 2 && n % 100 !== 12 ? "nd" : n % 10 === 3 && n % 100 !== 13 ? "rd" : "th"}`;
@@ -212,6 +228,14 @@ pmRows.forEach(({ item }, row) => slopeEnd.set(find(item.team, item.to), { i: im
 const slopeCount = (dir: string) => improvements.filter(item => item.direction === dir).length;
 const yr = (season: string) => `’${season.slice(-2)}`;
 const signed = (n: number) => (n > 0 ? `+${fmt(n)}` : n < 0 ? `−${fmt(-n)}` : "0");
+
+/* Step 10: Galen Trail's fan segments. Seats filled out of ten are illustrative, not measured. */
+const FAN_X = [330, 590];
+const FAN_ROWS = [
+  { name: "Loyal fans", who: "Attached to the team", tone: "ink", lose: 10, win: 10, loseNote: "Keep coming, and yell at the refs", winNote: "Keep coming" },
+  { name: "Casual fans", who: "Follow a team, or the winner", tone: "acc", lose: 3, win: 9, loseNote: "“They go to fewer games”", winNote: "May come as often as loyal fans", shortLose: "Fewer games", shortWin: "As often as loyal fans" },
+  { name: "Not fans", who: "Clients, coworkers, guests", tone: "mut", lose: 6, win: 6, loseNote: "Come for the suite or the client", winNote: "Same as when it loses" },
+];
 
 /* Countdown (step 11): seat blocks for groups [center x, columns, rows] and single-game buyers [x, how many]. */
 const CD_Y = 330;
@@ -489,7 +513,7 @@ export function NbaScrolly() {
         break;
       }
       case "dim": opacity = 0.07; break;
-      case "calendar": case "timeline": opacity = 0; break;
+      case "fans": case "calendar": case "timeline": opacity = 0; break;
     }
     return { x, y, r, opacity, tone };
   }), [layout]);
@@ -661,9 +685,27 @@ export function NbaScrolly() {
           <g className="nba-layer nba-units" style={{ opacity: on("full") }}>
             {tierStats.map((g, k) => (
               <g key={k}>
-                <text x={L} y={ROWS_Y[k] + 22} className="nba-unit-share"><tspan className="nba-unit-pct">{Math.round(g.full / g.n * 100)}%</tspan> · {g.full} of {g.n} full</text>
+                <text x={L} y={ROWS_Y[k] + 27} className="nba-unit-pct">{`${Math.round(g.full / g.n * 100)}%`}</text>
+                <text x={L} y={ROWS_Y[k] + 45} className="nba-unit-share nba-wide-only">{`${g.full} of ${g.n} seasons full`}</text>
               </g>
             ))}
+            {/* Every dot is a team-season: its team's abbreviation sits underneath. */}
+            <g className="nba-wide-only-g">
+              {teamSeasons.map((t, i) => {
+                const p = unitPos.get(i)!;
+                return <text key={i} x={p.x} y={p.y + 21} textAnchor="middle" className={`nba-unit-abbr${unitHot.has(i) ? " is-hot" : ""}`}>{t.team}</text>;
+              })}
+            </g>
+            {unitCallouts.map(c => {
+              const p = unitPos.get(c.i)!, full = share(teamSeasons[c.i]) >= 0.99;
+              const y = c.above ? p.y - 16 : p.y + 46;
+              return <g key={c.i} className={`nba-unit-call${full ? " is-acc" : ""}${c.wide ? " nba-wide-only-g" : ""}`}>
+                <path d={c.above ? `M${p.x} ${p.y - 9}V${p.y - 12}` : `M${p.x} ${p.y + 26}V${p.y + 34}`} />
+                <text x={c.end ? p.x + 6 : p.x - 6} y={y} textAnchor={c.end ? "end" : "start"}>
+                  {c.short ? <><tspan className="nba-wide-only">{c.text}</tspan><tspan className="nba-narrow-only">{c.short}</tspan></> : c.text}
+                </text>
+              </g>;
+            })}
             <text x={UNIT_X - 7} y={ROWS_Y[0] - 44} className="nba-unit-key"><tspan className="is-acc">●</tspan> 99% of capacity or more  <tspan className="is-mut">●</tspan> less than 99%</text>
           </g>
 
@@ -813,6 +855,31 @@ export function NbaScrolly() {
             <text x={wizards.x - 14} y={wizards.y + 5} textAnchor="end">Wizards · 17 wins · 79%</text>
           </g>
 
+          {/* Who is in the seats (step 10): Galen Trail's fan segments, as an illustration, not data.
+              Each strip is ten seats; filled seats show who keeps coming when the team loses and when it wins. */}
+          <g className="nba-layer nba-fans" style={{ opacity: on("fans") }}>
+            <text x={FAN_X[0]} y={118} className="nba-fans-head"><tspan className="nba-wide-only">When the team loses</tspan><tspan className="nba-narrow-only">Team loses</tspan></text>
+            <text x={FAN_X[1]} y={118} className="nba-fans-head"><tspan className="nba-wide-only">When the team wins</tspan><tspan className="nba-narrow-only">Team wins</tspan></text>
+            {FAN_ROWS.map((row, k) => {
+              const y = 172 + k * 128;
+              return <g key={row.name} className={`nba-fans-row is-${row.tone}`}>
+                <text x={L} y={y + 4} className="nba-fans-name">{row.name}</text>
+                <text x={L} y={y + 26} className="nba-fans-who">{row.who}</text>
+                {[row.lose, row.win].map((n, side) => <g key={side}>
+                  {Array.from({ length: 10 }, (_, j) => (
+                    <rect key={j} x={FAN_X[side] + j * 19} y={y - 10} width={15} height={15} rx={3} className={j < n ? "is-on" : "is-off"} />
+                  ))}
+                  <text x={FAN_X[side]} y={y + 30} className="nba-fans-note">
+                    <tspan className="nba-wide-only">{side ? row.winNote : row.loseNote}</tspan>
+                    {"shortLose" in row && <tspan className="nba-narrow-only">{side ? row.shortWin : row.shortLose}</tspan>}
+                  </text>
+                </g>)}
+              </g>;
+            })}
+            <path d={`M${FAN_X[0] - 14} ${172 + 128 - 30}H${FAN_X[1] + 196}`} className="nba-fans-rule" />
+            <text x={L} y={556} className="nba-fans-src"><tspan className="nba-wide-only">Illustration based on an interview with Galen Trail, not data</tspan><tspan className="nba-narrow-only">Illustration, not data</tspan></text>
+          </g>
+
           {/* Countdown to tip-off, not to scale: groups are blocks of seats (bigger groups book earlier),
               single-game buyers are one dot each, piling up in the final two weeks. From interviews, not data. */}
           <g className="nba-layer nba-cd" style={{ opacity: on("timeline") }}>
@@ -901,7 +968,7 @@ export function NbaScrolly() {
           <header key={i} className="nba-slot is-center nba-intro" ref={el => { cardRefs.current[i] = el; }} aria-hidden={active !== 0}>
             <p className="nba-kicker">A data story · NBA · 2023–24 to 2025–26</p>
             <h1>How much does winning matter for <em>NBA attendance?</em></h1>
-            <p className="nba-dek">Three seasons of home crowds, 30 teams, and the people who sell the tickets.</p>
+            <p className="nba-dek">Winning teams are supposed to pack their arenas. Three seasons of home crowds, and the people who sell the tickets, tell a more complicated story.</p>
             <p className="nba-byline">By Suowei Wu · December 2026</p>
             <p className="nba-scroll-cue">Scroll to begin <span aria-hidden="true">↓</span></p>
           </header>
