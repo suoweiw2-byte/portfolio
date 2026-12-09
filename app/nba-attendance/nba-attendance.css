@@ -440,6 +440,108 @@ html body.apple-typography .nba-story .nba-chart :is(.nba-unit-abbr, .nba-unit-c
 html body.apple-typography .nba-story .nba-chart :is(.nba-fans-head, .nba-fans-name, .nba-fans-src) { font-family: var(--font-cond) !important; }
 html body.apple-typography .nba-story .nba-chart .nba-fans-name { font-weight: 700 !important; }
 
+/* Step 11: Pistons season line */
+.nba-ln-att { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; opacity: .55; }
+.nba-ln-game { stroke: var(--stone); stroke-width: 2; cursor: pointer; transition: r 150ms ease; }
+.nba-ln-game.is-weekend, .nba-ln-key .is-weekend { fill: var(--acc); }
+.nba-ln-game.is-weekday, .nba-ln-key .is-weekday { fill: var(--ink); }
+.nba-ln-ceiling { stroke: var(--acc); stroke-width: 2; stroke-dasharray: 7 5; }
+.nba-chart .nba-ln-ceiling-label { font-size: 13px; font-weight: 700; fill: var(--acc); }
+.nba-chart .nba-ln-key text { font-size: 13px; fill: var(--sub); }
+.nba-ln-tick, .nba-ln-base { stroke: var(--ink); stroke-width: 1.2; opacity: .45; }
+.nba-ln-note path { stroke: var(--ink); stroke-width: 1.2; }
+.nba-chart .nba-ln-note text { font-size: 13px; fill: var(--ink); }
+.nba-ln-rec { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.nba-ln-rec-area { fill: var(--ink); opacity: .06; }
+.nba-chart .nba-ln-rec-title { font-size: 13px; fill: var(--sub); text-transform: uppercase; letter-spacing: .06em; }
+.nba-chart .nba-ln-rec-end { font-size: 15px; font-weight: 700; fill: var(--ink); }
+.nba-chart :is(.nba-ln-ceiling-label, .nba-ln-key text, .nba-ln-note text, .nba-ln-rec-title, .nba-ln-rec-end) { font-family: var(--font-cond); font-weight: 600; font-variation-settings: "wdth" 80; }
+.nba-chart :is(.nba-ln-ceiling-label, .nba-ln-rec-end) { font-weight: 700; }
+html body.apple-typography .nba-story .nba-chart :is(.nba-ln-ceiling-label, .nba-ln-key text, .nba-ln-note text, .nba-ln-rec-title, .nba-ln-rec-end) { font-family: var(--font-cond) !important; }
+
+/* Step 1: range bars */
+.nba-dot.is-paper { fill: var(--stone); }
+.nba-range-bar { stroke: var(--ink); stroke-width: 16; stroke-linecap: round; opacity: .88; }
+.nba-chart .nba-range-gap { font-size: 15px; font-weight: 700; fill: var(--ink); text-transform: uppercase; letter-spacing: .04em; font-family: var(--font-cond); font-variation-settings: "wdth" 80; }
+
+/* Ending: two gaps */
+.nba-endgap-bar { stroke-width: 16; stroke-linecap: round; }
+.nba-endgap-row.is-ink .nba-endgap-bar { stroke: var(--ink); opacity: .88; }
+.nba-endgap-row.is-acc .nba-endgap-bar { stroke: var(--acc); }
+.nba-endgap-bead { fill: var(--stone); }
+.nba-endgap-axis { stroke: var(--ink); stroke-width: 1.2; opacity: .4; }
+.nba-chart .nba-endgap-title { font-size: 22px; font-weight: 700; fill: var(--ink); text-transform: uppercase; }
+.nba-chart .is-acc .nba-endgap-title { fill: var(--acc); }
+.nba-chart .nba-endgap-title .nba-endgap-sub { font-size: 14px; font-weight: 600; fill: var(--sub); text-transform: none; }
+.nba-chart .nba-endgap-end { font-size: 14px; font-weight: 700; fill: var(--ink); }
+.nba-chart .is-acc .nba-endgap-end { fill: var(--acc); }
+.nba-chart .nba-endgap-gap { font-size: 15px; font-weight: 700; fill: var(--ink); text-transform: uppercase; letter-spacing: .04em; }
+.nba-chart .is-acc .nba-endgap-gap { fill: var(--acc); }
+.nba-chart .nba-endgap-note { font-size: 13px; fill: var(--sub); }
+.nba-chart :is(.nba-endgap-title, .nba-endgap-end, .nba-endgap-gap, .nba-endgap-note) { font-family: var(--font-cond); font-variation-settings: "wdth" 80; }
+html body.apple-typography .nba-story .nba-chart :is(.nba-range-gap, .nba-endgap-title, .nba-endgap-end, .nba-endgap-gap, .nba-endgap-note) { font-family: var(--font-cond) !important; }
+/* The closing sits as a centered band above the ending chart. */
+.nba-slot.is-band-top .nba-text.nba-text-closing { display: block; max-width: 760px; margin: 0 auto; text-align: center; }
+.nba-slot.is-band-top .nba-text.nba-text-closing::before { width: 36px; height: 2px; margin: 0 auto 16px; background: var(--acc); }
+.nba-slot.is-band-top .nba-text.nba-text-closing h2 { font-size: clamp(2rem, 3.6vw, 3rem); margin: 0 0 12px; }
+.nba-slot.is-band-top .nba-text.nba-text-closing .nba-body { max-width: 40em; margin: 0 auto; font-size: 1.05rem; }
+
+/* Step 1: standings columns */
+.nba-story { --ink-soft: #8792ad; }
+.nba-dot.is-soft { fill: var(--ink-soft); }
+.nba-st-track { fill: var(--ink); opacity: .07; }
+.nba-st-fill { stroke-width: 16; stroke-linecap: butt; }
+.nba-st-col.is-win .nba-st-fill { stroke: var(--ink); }
+.nba-st-col.is-lose .nba-st-fill { stroke: var(--ink-soft); }
+.nba-st-col.is-key .nba-st-fill { stroke: var(--acc); }
+.nba-chart .nba-st-abbr { font-size: 9.5px; fill: var(--mut); font-weight: 600; letter-spacing: -.01em; }
+.nba-chart .is-key .nba-st-abbr { fill: var(--acc); font-weight: 700; }
+.nba-st-half { stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 2 5; stroke-linecap: round; opacity: .55; }
+.nba-chart .nba-st-half-label, .nba-chart .nba-st-scale { font-size: 12px; fill: var(--sub); font-family: var(--font-cond); font-weight: 600; }
+.nba-chart .nba-st-head { font-size: 13px; fill: var(--sub); text-transform: uppercase; letter-spacing: .07em; font-family: var(--font-cond); font-weight: 600; }
+.nba-st-guide { stroke: var(--acc); stroke-width: 1.2; stroke-dasharray: 3 4; opacity: .7; }
+.nba-st-bracket { stroke: var(--acc); stroke-width: 3; stroke-linecap: round; }
+.nba-chart .nba-st-gap { font-size: 56px; fill: var(--acc); font-family: var(--font-cond); font-weight: 700; font-variation-settings: "wdth" 75; letter-spacing: -.02em; }
+.nba-chart .nba-st-gap-label { font-size: 15px; fill: var(--acc); font-family: var(--font-cond); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.nba-chart .nba-st-gap-note { font-size: 12px; fill: var(--sub); font-family: var(--font-cond); font-weight: 600; }
+.nba-st-tag rect { fill: var(--acc); }
+.nba-st-tag path { stroke: var(--acc); stroke-width: 1.5; }
+.nba-chart .nba-labels .nba-st-tag text { font-size: 14px; font-weight: 700; fill: #fff; stroke: none; paint-order: normal; font-family: var(--font-cond); letter-spacing: .02em; }
+.nba-chart .nba-narrow-only-g { display: none; }
+.nba-chart .nba-labels .nba-st-tag.is-big text { font-size: 26px; }
+html body.apple-typography .nba-story .nba-chart .nba-labels .nba-st-tag text { font-family: var(--font-cond) !important; font-weight: 700 !important; }
+html body.apple-typography .nba-story .nba-chart :is(.nba-st-half-label, .nba-st-scale, .nba-st-head, .nba-st-gap, .nba-st-gap-label, .nba-st-gap-note) { font-family: var(--font-cond) !important; }
+html body.apple-typography .nba-story .nba-chart :is(.nba-st-gap, .nba-st-gap-label) { font-weight: 700 !important; }
+
+/* One line per chart saying what it shows; the takeaway lives in the step's headline. */
+.nba-chart .nba-chart-head { font-size: 13px; fill: var(--sub); text-transform: uppercase; letter-spacing: .07em; font-family: var(--font-cond); font-weight: 600; font-variation-settings: "wdth" 80; animation: nba-head-in 500ms ease both; }
+@keyframes nba-head-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .nba-chart .nba-chart-head { animation: none; } }
+html body.apple-typography .nba-story .nba-chart .nba-chart-head { font-family: var(--font-cond) !important; font-weight: 600 !important; letter-spacing: .07em !important; }
+
+/* Step 11: grouped icon array */
+.nba-ia-tile { cursor: pointer; transition: transform 150ms ease; }
+.nba-ia-tile.is-on, .nba-ia-key .is-on { fill: var(--acc); }
+.nba-ia-tile.is-off, .nba-ia-key .is-off { fill: var(--stone); stroke: var(--ink); stroke-width: 1.5; opacity: .75; }
+.nba-ia-row.is-ink .nba-ia-tile.is-on { fill: var(--ink); }
+.nba-ia-tile.is-hover { stroke: var(--ink); stroke-width: 2.5; opacity: 1; }
+.nba-ia-run { stroke-width: 3; stroke-linecap: round; }
+.nba-ia-row.is-acc .nba-ia-run { stroke: var(--acc); }
+.nba-ia-row.is-ink .nba-ia-run { stroke: var(--ink); }
+.nba-chart .nba-ia-key text { font-size: 13px; fill: var(--sub); }
+.nba-chart .nba-ia-name { font-size: 21px; font-weight: 700; text-transform: uppercase; }
+.nba-chart .is-acc .nba-ia-name, .nba-chart .is-acc .nba-ia-stat { fill: var(--acc); }
+.nba-chart .is-ink .nba-ia-name, .nba-chart .is-ink .nba-ia-stat { fill: var(--ink); }
+.nba-chart .nba-ia-count { font-size: 13px; fill: var(--sub); }
+.nba-chart .nba-ia-stat { font-size: 40px; font-weight: 700; letter-spacing: -.01em; }
+.nba-chart .nba-ia-pct { font-size: 14px; fill: var(--sub); }
+.nba-chart :is(.nba-ia-key text, .nba-ia-name, .nba-ia-count, .nba-ia-stat, .nba-ia-pct) { font-family: var(--font-cond); font-weight: 600; font-variation-settings: "wdth" 80; }
+.nba-chart :is(.nba-ia-name, .nba-ia-stat) { font-weight: 700; }
+html body.apple-typography .nba-story .nba-chart :is(.nba-ia-key text, .nba-ia-name, .nba-ia-count, .nba-ia-stat, .nba-ia-pct) { font-family: var(--font-cond) !important; }
+html body.apple-typography .nba-story .nba-chart :is(.nba-ia-name, .nba-ia-stat) { font-weight: 700 !important; }
+
+.nba-chart .nba-endlabel .nba-endlabel-who { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+
 @media (max-width: 760px) {
   .nba-chart { width: 100vw; height: 56svh; top: 45%; }
   .nba-chart .nba-narrow-only { display: inline; }
@@ -453,6 +555,20 @@ html body.apple-typography .nba-story .nba-chart .nba-fans-name { font-weight: 7
   .nba-chart .nba-map-abbr { display: none; }
   .nba-chart .nba-slope-count { font-size: 72px; }
   .nba-chart .nba-pm-num { font-size: 120px; }
+  .nba-chart .nba-ia-name { font-size: 30px; }
+  .nba-chart .nba-ia-stat { font-size: 52px; }
+  .nba-chart :is(.nba-ia-pct, .nba-ia-key text) { font-size: 22px; }
+  .nba-chart .nba-chart-head { font-size: 22px; }
+  .nba-chart .nba-st-gap { font-size: 80px; }
+  .nba-chart :is(.nba-st-gap-label, .nba-st-head) { font-size: 22px; }
+  .nba-chart .nba-narrow-only-g { display: inline; }
+  .nba-chart .nba-st-scale { font-size: 20px; }
+  .nba-chart .nba-range-gap { font-size: 24px; }
+  .nba-chart .nba-endgap-title { font-size: 30px; }
+  .nba-chart :is(.nba-endgap-end, .nba-endgap-gap) { font-size: 22px; }
+  .nba-chart :is(.nba-ln-ceiling-label, .nba-ln-rec-title, .nba-ln-rec-end) { font-size: 24px; }
+  .nba-ln-game { r: 7px; }
+  .nba-ln-att, .nba-ln-rec { stroke-width: 3; }
   .nba-chart .nba-fans-name { font-size: 28px; }
   .nba-chart :is(.nba-fans-head, .nba-fans-who, .nba-fans-note) { font-size: 22px; }
   .nba-chart .nba-fans-who { display: none; }

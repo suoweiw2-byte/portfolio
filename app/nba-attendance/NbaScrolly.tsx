@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { improvements, teamSeasons } from "./data";
-import { calendarMonths, calendarWeeks, geo, mapLegend, mapNeighbors, mapStates, pistonsGames, seatCells } from "./story-extra";
+import { geo, mapLegend, mapNeighbors, mapStates, pistonsGames, seatCells } from "./story-extra";
 
 /* Chart frame: one SVG, 1000 × 600 units, pinned while the story scrolls. Each step either moves the
    90 team-season dots (records, scatter, map, ranking, slope) or fades in a chart of its own. */
@@ -20,7 +20,7 @@ type Layout = "intro" | "records" | "guess" | "reveal" | "full" | "map" | "rank"
    margin / margin-low: in the empty right margin of a left-heavy chart; bleed: a card over the Pacific of a shifted map;
    left / right: the classic side column; spread: type fills the page. */
 type Mode = "center" | "band-top" | "band-bottom" | "dock" | "margin" | "margin-low" | "bleed" | "left" | "right" | "spread";
-type Step = { layout: Layout; mode?: Mode; chartTitle?: string; kicker?: string; title?: string; body?: ReactNode; quote?: { text: string; by: string }; figure?: string; variant?: "card" | "quote" | "closing" };
+type Step = { layout: Layout; mode?: Mode; chartTitle?: string; head?: [string, string]; kicker?: string; title?: string; body?: ReactNode; quote?: { text: string; by: string }; figure?: string; variant?: "card" | "quote" | "closing" };
 
 /* Highlighted words in the text use the same red as the marks they describe in the chart. */
 const Hl = ({ children }: { children?: ReactNode }) => <mark className="nba-hl">{children}</mark>;
@@ -29,48 +29,56 @@ const steps: Step[] = [
   { layout: "intro" },
   {
     layout: "records", mode: "band-top", kicker: "01 · The records",
-    chartTitle: "Every season, the best and worst teams finished about 50 wins apart.",
+    head: ["2025–26 standings · each column is an 82-game season, filled with wins", "2025–26 wins, out of 82"],
+    chartTitle: "The 2025–26 standings: 64 wins at the top, 17 at the bottom.",
     title: "On the court, the gap is enormous.",
-    body: <>Each season, the league’s best team finished <Hl>47 to 51 wins</Hl> ahead of its worst. That is three seasons of 30 teams, 90 records in all, from 14 wins to 68. If winning sells tickets, a spread this wide should show up in the stands.</>,
+    body: <>Each season, the league’s best team finished <Hl>47 to 51 wins</Hl> ahead of its worst. In 2025–26 the Thunder went 64–18 and the Wizards went 17–65, with the other 28 teams strung out in between. If winning sells tickets, a spread this wide should show up in the stands.</>,
   },
   {
     layout: "guess", mode: "dock", kicker: "02 · Your turn",
+    head: ["Wins and average home crowd · every team-season, 2023–24 to 2025–26", "Wins vs. average home crowd"],
     chartTitle: "How much do crowds rise as teams win more? Draw your guess.",
     title: "So how wide is the gap in the stands?",
     body: <>Every team’s season will land here as a dot: wins across, average home crowd up. The line starts at the league average, <Hl>41 wins and 18,192 fans</Hl> a game. Tilt it to show how many more fans you think a winning record brings, then scroll on.</>,
   },
   {
     layout: "reveal", mode: "dock", kicker: "03 · The answer",
+    head: ["Wins and average home crowd · every team-season, 2023–24 to 2025–26", "Wins vs. average home crowd"],
     chartTitle: "Ten more wins brought about 345 more fans a game.",
     title: "Far narrower than the standings.",
     body: <>Across all 90 seasons, ten more wins went with <Hl>about 345 more fans</Hl> a game, roughly 2% of a typical crowd, and the dots scatter widely around that line. In 2024–25 the <Hl>24-win 76ers</Hl> outdrew the <Hl>50-win Clippers</Hl> by more than 3,000 a game. One reason the line stays so flat: a crowd can grow only as far as its arena allows.</>,
   },
   {
     layout: "full", mode: "margin-low", kicker: "04 · Full houses",
+    head: ["Seasons with the arena at least 99% full, grouped by wins · 2023–24 to 2025–26", "Seasons at 99%+ of capacity"],
     chartTitle: "The more a team won, the more often its arena was full.",
     title: "Winning shows up as sellouts.",
     body: <>Arenas hold anywhere from under 17,000 fans to nearly 21,000, so a raw crowd says as much about the building as the team. Count full arenas instead, at least 99% of seats. Teams under 30 wins managed it in <Hl>24%</Hl> of their seasons; teams with 50 or more, in <Hl>72%</Hl>. The exceptions cut both ways: the 17-win Jazz filled their arena, while the 68-win Thunder, the league’s best team, fell just short.</>,
   },
   {
     layout: "map", mode: "bleed", kicker: "05 · Where the crowds are",
+    head: ["NBA arenas, 2025–26 · circles sized by metro population, colored by how full", "Arenas by metro size, 2025–26"],
     chartTitle: "Big market or small, most arenas were close to full.",
     title: "A big city didn’t guarantee a full arena.",
     body: <>If population filled seats, the largest markets would lead. They didn’t. <Hl>New Orleans</Hl>, the smallest NBA market at under a million people, filled 98% of its arena in 2025–26. The emptiest arena, at 79%, belonged to <Hl>Washington</Hl>, a metro area of 6.5 million.</>,
   },
   {
     layout: "rank", mode: "right", kicker: "06 · The ceiling",
+    head: ["2025–26 average crowd as a share of arena capacity · all 30 teams", "2025–26 crowd vs. capacity"],
     chartTitle: "13 teams were at the ceiling, whatever their record.",
     title: "Nearly half the league had no room to grow.",
     body: <>In 2025–26, <Hl>13 of 30 teams</Hl> reported crowds at 99% of capacity or more, including the Mavericks, who won 26 games. Over three seasons, 45 of 90 team-seasons reached that mark. Once an arena sells out, its attendance figure stops climbing, however many more games the team wins. “It’s an organizational constraint,” said Galen Trail, who studies sports fans. “Their stadium is not big enough.”</>,
   },
   {
     layout: "seats", mode: "left", kicker: "07 · Golden State",
+    head: ["Golden State Warriors at Chase Center · average announced crowd, three seasons", "Warriors crowd, three seasons"],
     chartTitle: "The Warriors’ crowd never moved.",
     title: "Three seasons, one number.", figure: "18,064",
     body: <>The Warriors won 46 games, then 48, then 37. Their announced crowd never changed: <Hl>18,064 a game</Hl>, every seat at Chase Center. That figure counts tickets sold, said Bryce Oberhauser-Lim, who works in the team’s ticket sales; the number scanned at the door changes from game to game.</>,
   },
   {
     layout: "slope", mode: "margin", kicker: "08 · Same team, next season",
+    head: ["Change in average home crowd in the 29 seasons a team won more games than the year before", "Crowd change after a better season"],
     chartTitle: "29 better seasons, only 14 bigger crowds.",
     title: "A better record, a coin flip in the stands.",
     body: <>Comparing each team with itself takes city and arena out of the picture. <Hl>29 times</Hl>, a team won more games than the season before. Its average crowd grew 14 times, shrank 13 times and held steady twice. Charlotte added 25 wins and 1,546 fans a game; Philadelphia added 21 wins and lost 848.</>,
@@ -82,24 +90,28 @@ const steps: Step[] = [
   },
   {
     layout: "fans", mode: "margin", kicker: "10 · Who is in the seats",
+    head: ["Who keeps coming when a team wins or loses · illustration from Galen Trail’s interview", "Who keeps coming · illustration"],
     chartTitle: "Winning moves some of the crowd, not all of it.",
     title: "Only part of a crowd follows the scoreboard.",
     body: <>Trail sorts the people in an arena by what brings them there. Loyal fans <Hl>stick with the team</Hl> whether it wins or loses. Casual fans swing: when the team loses, “they go to fewer games,” he said, and when it wins they may come as often as loyal fans. Some people in the seats aren’t fans at all, like clients and coworkers invited to a suite. Only the middle group follows the record, which helps explain why winning moves the count at the margins.</>,
   },
   {
     layout: "calendar", mode: "band-bottom", kicker: "11 · One season, night by night",
-    chartTitle: "In Detroit, weekend games sold out far more often.",
+    head: ["Detroit Pistons home games, 2025–26 · sold-out games grouped first in each row", "Pistons home games, 2025–26"],
+    chartTitle: "In Detroit, the crowd rose and fell with the weekend, not the record.",
     title: "A 60-win season, sold out mostly on weekends.",
     body: <>The Pistons won 60 games in 2025–26, yet sold out only 18 of 40 home games in Detroit. Friday-to-Sunday games sold out <Hl>12 of 17 times</Hl>; Monday-to-Thursday games, 6 of 23. Giveaways didn’t change the odds: 6 of 14 giveaway nights sold out, and so did 6 of 12 nights with no promotion. For fans who would come anyway, Trail said, a giveaway is a reward, not a reason to buy.</>,
   },
   {
     layout: "timeline", mode: "band-top", kicker: "12 · When fans decide",
+    head: ["When tickets are bought before a game · illustration from team interviews, not to scale", "When tickets are bought"],
     chartTitle: "Many tickets are bought before the record is clear.",
     title: "Much of a crowd is decided early.",
     body: <>Timing matters as much as the day of the week. Groups often book <Hl>weeks or months ahead</Hl>, said Christina Seppala, senior director of group ticket sales for the Denver Nuggets. Single-game buyers in Golden State often wait until the <Hl>final 10 to 14 days</Hl>, Oberhauser-Lim said. Part of any crowd is committed before a team’s record takes shape.</>,
   },
   {
     layout: "demand", mode: "left", kicker: "13 · Above the ceiling",
+    head: ["2025–26 average crowd as a share of arena capacity · a sellout hides any extra demand", "2025–26 crowd vs. capacity"],
     chartTitle: "Demand above a sellout stays invisible.",
     title: "When the arena is full, winning shows up elsewhere.",
     body: <>Once every seat is sold, extra demand goes somewhere the attendance figure can’t see. After the Nuggets’ 2023 title, season memberships sold out and groups found fewer seats, Seppala said. In Golden State, a weaker season cooled demand without emptying the arena: “we still saw … a very strong demand for tickets, but not as much, so we … kept our ticket pricing flat,” Oberhauser-Lim said.</>,
@@ -111,33 +123,24 @@ const steps: Step[] = [
   },
 ];
 
-/* Beeswarm rows for the records step: one row per season, dots nudged apart so none overlap. */
+/* Standings columns for the records step: the 2025–26 table stood on its side. Each team is a column
+   whose track is the 82-game season and whose fill is its wins, best on the left. */
 const SEASONS = ["2023-24", "2024-25", "2025-26"] as const;
 const LATEST = "2025-26";
-const ROW_Y = [196, 326, 456], SWARM_GAP = 13;
+const ST_X0 = 124, ST_STEP = 24.6, ST_W = 16, ST_TOP = 150;
+const stY = (wins: number) => B - wins / 82 * (B - ST_TOP);
+const stOrder = teamSeasons.map((t, i) => ({ t, i })).filter(d => d.t.season === LATEST)
+  .sort((a, b) => b.t.wins - a.t.wins || a.t.team.localeCompare(b.t.team));
+const stCol = new Map(stOrder.map((d, k) => [d.t.team, k]));
+const stX = (k: number) => ST_X0 + k * ST_STEP;
+const stBest = stOrder[0], stWorst = stOrder[stOrder.length - 1];
+const seasonGap = (season: string) => { const ws = teamSeasons.filter(t => t.season === season).map(t => t.wins); return Math.max(...ws) - Math.min(...ws); };
 const swarm = (() => {
   const pos = new Map<number, { x: number; y: number }>();
-  SEASONS.forEach((season, row) => {
-    const placed: { x: number; o: number }[] = [];
-    teamSeasons.map((t, i) => ({ t, i })).filter(d => d.t.season === season).sort((a, b) => a.t.wins - b.t.wins).forEach(({ t, i }) => {
-      const x = xW(t.wins);
-      let k = 0, off = 0;
-      for (;;) {
-        off = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * SWARM_GAP;
-        if (!placed.some(q => Math.abs(q.x - x) < SWARM_GAP && Math.abs(q.o - off) < SWARM_GAP)) break;
-        k++;
-      }
-      placed.push({ x, o: off });
-      pos.set(i, { x, y: ROW_Y[row] + off });
-    });
-  });
+  teamSeasons.forEach((t, i) => pos.set(i, { x: stX(stCol.get(t.team)!), y: t.season === LATEST ? stY(t.wins) : B }));
   return pos;
 })();
 const find = (team: string, season: string) => teamSeasons.findIndex(t => t.team === team && t.season === season);
-const extremes = SEASONS.flatMap(season => {
-  const rows = teamSeasons.map((t, i) => ({ t, i })).filter(d => d.t.season === season).sort((a, b) => a.t.wins - b.t.wins);
-  return [rows[0].i, rows[rows.length - 1].i];
-});
 const share = (t: { attendance: number; capacity: number }) => t.attendance / t.capacity;
 
 /* Win groups for steps 2 and 3. Step 2: one column per group, dots raised by attendance, the group average as a line.
@@ -245,18 +248,18 @@ const CD_FANS: [number, number][] = [
   ...[2, 3, 3, 4, 5, 5, 6, 7, 8, 9, 10, 11].map((n, k) => [747 + k * 11, n] as [number, number]),
 ];
 
-/* Calendar: Pistons home games at Little Caesars Arena, one square per day, weeks across, Monday at top. */
-const CAL_X = 182, CAL_Y = 176, CAL_STEP = 29, CAL_CELL = 25;
-const calX = (week: number) => CAL_X + week * CAL_STEP;
-const calY = (dow: number) => CAL_Y + dow * CAL_STEP;
-const CAL_FIRST = { week: 0, dow: 1 }, CAL_LAST = { week: calendarWeeks - 1, dow: 6 };
-const calendarDays = Array.from({ length: calendarWeeks * 7 }, (_, n) => ({ week: Math.floor(n / 7), dow: n % 7 }))
-  .filter(d => (d.week > CAL_FIRST.week || d.dow >= CAL_FIRST.dow) && (d.week < CAL_LAST.week || d.dow <= CAL_LAST.dow));
-const gameKey = (week: number, dow: number) => `${week}-${dow}`;
-const gameAt = new Set(pistonsGames.map(g => gameKey(g.week, g.dow)));
-const minNonSellout = Math.min(...pistonsGames.filter(g => !g.sellout).map(g => g.att));
-const maxNonSellout = Math.max(...pistonsGames.filter(g => !g.sellout).map(g => g.att));
-const gameShade = (att: number) => 0.18 + 0.62 * (att - minNonSellout) / (maxNonSellout - minNonSellout);
+/* Step 11: a grouped icon array. One tile per Pistons home game at Little Caesars Arena, one row for
+   Friday–Sunday and one for Monday–Thursday. Sold-out games are grouped at the left of each row, so the red run
+   reads as a length on a shared starting line and can still be counted tile by tile. */
+const weekend = (dow: number) => dow >= 4;
+const IA_X0 = 318, IA_STEP = 22, IA_TW = 17, IA_TH = 30;
+const IA_ROWS = [
+  { key: "weekend", name: "Friday–Sunday", short: "Fri–Sun", y: 176, tone: "acc", games: pistonsGames.map((g, k) => ({ g, k })).filter(d => weekend(d.g.dow)) },
+  { key: "weekday", name: "Monday–Thursday", short: "Mon–Thu", y: 306, tone: "ink", games: pistonsGames.map((g, k) => ({ g, k })).filter(d => !weekend(d.g.dow)) },
+].map(row => ({ ...row, games: [...row.games].sort((a, b) => Number(b.g.sellout) - Number(a.g.sellout) || a.g.date.localeCompare(b.g.date)) }));
+const iaPos = new Map<number, { x: number; y: number }>();
+IA_ROWS.forEach(row => row.games.forEach(({ k }, j) => iaPos.set(k, { x: IA_X0 + j * IA_STEP, y: row.y })));
+const IA_STAT_X = IA_X0 + 23 * IA_STEP + 30;
 const DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const longDate = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
 
@@ -492,7 +495,11 @@ export function NbaScrolly() {
     let x = xW(t.wins), y = yOcc(occ), r = 5.5, opacity = 0.55, tone = "ink";
     switch (layout) {
       case "intro": opacity = 0.13; break;
-      case "records": { const p = swarm.get(i)!, key = extremes.includes(i); x = p.x; y = p.y; tone = key ? "acc" : "ink"; opacity = key ? 1 : 0.5; break; }
+      case "records": {
+        const p = swarm.get(i)!, key = i === stBest.i || i === stWorst.i;
+        x = p.x; y = p.y; r = ST_W / 2; tone = key ? "acc" : t.wins >= 41 ? "ink" : "soft";
+        opacity = t.season !== LATEST ? 0 : 1; break;
+      }
       case "guess": x = xG(t.wins); y = yAtt(t.attendance); r = 4.5; opacity = 0; break;
       case "reveal": { const key = i === PHI || i === LAC; x = xG(t.wins); y = yAtt(t.attendance); r = key ? 6.5 : 4.5; tone = key ? "acc" : "ink"; opacity = key ? 1 : 0.32; break; }
       case "full": { const p = unitPos.get(i)!; x = p.x; y = p.y; r = 7; tone = occ >= 0.99 ? "acc" : "ink"; opacity = occ >= 0.99 ? 1 : 0.22; break; }
@@ -500,7 +507,7 @@ export function NbaScrolly() {
       case "rank": case "demand": case "seats": case "end": {
         const p = latest ? rankPos.get(i)! : latestOf(t.team); x = p.x; y = latest ? p.y : yOcc(1); r = 6.5;
         tone = occ >= 0.99 ? "acc" : "ink";
-        opacity = !latest || layout === "seats" ? 0 : layout === "end" ? 0.1 : layout === "demand" ? (occ >= 0.99 ? 0.95 : 0.18) : (occ >= 0.99 ? 1 : 0.55);
+        opacity = !latest || layout === "seats" || layout === "end" ? 0 : layout === "demand" ? (occ >= 0.99 ? 0.95 : 0.18) : (occ >= 0.99 ? 1 : 0.55);
         break;
       }
       case "slope": {
@@ -538,13 +545,13 @@ export function NbaScrolly() {
   })();
   const gameTip = (() => {
     if (hoverGame === null || layout !== "calendar") return null;
-    const g = pistonsGames[hoverGame], at = toStage(calX(g.week) + CAL_CELL / 2, calY(g.dow));
+    const g = pistonsGames[hoverGame], p = iaPos.get(hoverGame)!, at = toStage(p.x + IA_TW / 2, p.y - IA_TH / 2 - 4);
     return at ? { ...at, g } : null;
   })();
   const hoveredSlope = layout === "slope" && hover !== null ? slopeEnd.get(hover)?.i : undefined;
 
   const hint = ({
-    records: "Hover over any dot to see the team; its other seasons light up.",
+    records: "Hover over a column to see the team’s record.",
     guess: "Drag on the chart, or focus it and use the arrow keys. Then keep scrolling.",
     reveal: "Hover over any dot to see the team; its other seasons light up.",
     full: "Hover over a dot to see the team and how full its arena was.",
@@ -552,7 +559,7 @@ export function NbaScrolly() {
     rank: "Hover over a dot to see the team’s record and crowd.",
     demand: "Hover over a dot to see the team’s record and crowd.",
     slope: "Hover over the end of a bar to see the team and both seasons.",
-    calendar: "Hover over a game to see the opponent, the crowd and any promotion.",
+    calendar: "Hover over a tile to see the date, the opponent, the crowd and any promotion.",
   } as Partial<Record<Layout, string>>)[layout];
 
   const mavs = latestOf("DAL"), pistons = latestOf("DET"), wizards = latestOf("WAS");
@@ -583,11 +590,6 @@ export function NbaScrolly() {
             </g>
           </g>
 
-          <g className="nba-axis" style={{ opacity: on("records") }}>
-            <path d={`M${L} ${B}H${R}`} className="nba-axis-line" />
-            {[20, 30, 40, 50, 60, 70].map(v => <text key={v} x={xW(v)} y={B + 26} textAnchor="middle">{v}</text>)}
-            <text x={R} y={B + 52} textAnchor="end" className="nba-axis-title"><tspan className="nba-wide-only">Regular-season wins, out of 82 →</tspan><tspan className="nba-narrow-only">Wins →</tspan></text>
-          </g>
           <g className="nba-axis" style={{ opacity: showAtt ? 1 : 0 }}>
             {[16000, 17000, 18000, 19000, 20000, 21000].map(v => <g key={v}>
               <path d={`M${L} ${yAtt(v)}H${R}`} className="nba-grid" />
@@ -599,21 +601,31 @@ export function NbaScrolly() {
           <g className="nba-axis" style={{ opacity: showOcc ? 1 : 0 }}>
             {[0.8, 0.9].map(v => <g key={v}>
               <path d={`M${L} ${yOcc(v)}H${R}`} className="nba-grid" />
-              <text x={L - 12} y={yOcc(v) + 4} textAnchor="end">{Math.round(v * 100)}%</text>
+              <text x={L - 12} y={yOcc(v) + 4} textAnchor="end">{`${Math.round(v * 100)}%`}</text>
             </g>)}
             <text x={L - 12} y={yOcc(1) + 4} textAnchor="end">100%</text>
-            <text x={L - 12} y={T - 30} className="nba-axis-title nba-wide-only">2025–26 average crowd as a share of arena capacity</text>
-            <text x={L - 12} y={B + 52} className="nba-axis-title nba-narrow-only">↑ 2025–26 crowd as a share of capacity</text>
           </g>
-          <g className="nba-axis" style={{ opacity: layout === "records" ? 1 : 0 }}>
-            {SEASONS.map((season, row) => <g key={season}>
-              <path d={`M${L} ${ROW_Y[row]}H${R}`} className="nba-grid" />
-              <text x={L - 12} y={ROW_Y[row] + 5} textAnchor="end" className="nba-row-label">{seasonLabel(season)}</text>
-            </g>)}
-          </g>
-          <g className="nba-ref" style={{ opacity: on("records") }}>
-            <path d={`M${xW(41)} ${T - 6}V${B}`} />
-            <text x={xW(41) + 6} y={B - 8}>.500 · 41 wins</text>
+          <g className="nba-standings" style={{ opacity: layout === "records" ? 1 : 0 }}>
+            <text x={stX(0) - 16} y={stY(82) + 4} textAnchor="end" className="nba-st-scale">82</text>
+            <text x={stX(0) - 16} y={stY(41) + 4} textAnchor="end" className="nba-st-scale">41</text>
+            <text x={stX(0) - 16} y={B + 4} textAnchor="end" className="nba-st-scale">0</text>
+            {stOrder.map(({ t, i }, k) => {
+              const key = i === stBest.i || i === stWorst.i;
+              return <g key={t.team} className={`nba-st-col${key ? " is-key" : t.wins >= 41 ? " is-win" : " is-lose"}`}>
+                <rect x={stX(k) - ST_W / 2} y={stY(82) - ST_W / 2} width={ST_W} height={B - stY(82) + ST_W / 2} rx={ST_W / 2} className="nba-st-track" />
+                <path d={`M${stX(k)} ${B}V${stY(t.wins)}`} className="nba-st-fill" />
+                <text x={stX(k)} y={B + 20} textAnchor="middle" className="nba-st-abbr nba-wide-only">{t.team}</text>
+              </g>;
+            })}
+            <path d={`M${stX(0) - 12} ${stY(41)}H${stX(29) + 12}`} className="nba-st-half" />
+            <text x={stX(29) + 12} y={stY(41) - 8} textAnchor="end" className="nba-st-half-label nba-wide-only">.500</text>
+            {/* The gap: from the best team's win total down to the worst team's */}
+            <path d={`M${stX(0) + 12} ${stY(stBest.t.wins)}H${stX(29) + 46}M${stX(29) + 12} ${stY(stWorst.t.wins)}H${stX(29) + 46}`} className="nba-st-guide" />
+            <path d={`M${stX(29) + 46} ${stY(stBest.t.wins)}V${stY(stWorst.t.wins)}`} className="nba-st-bracket" />
+            <text x={stX(29) + 60} y={(stY(stBest.t.wins) + stY(stWorst.t.wins)) / 2 + 6} className="nba-st-gap">{stBest.t.wins - stWorst.t.wins}</text>
+            <text x={stX(29) + 60} y={(stY(stBest.t.wins) + stY(stWorst.t.wins)) / 2 + 28} className="nba-st-gap-label nba-wide-only">wins apart</text>
+            <text x={stX(29) + 60} y={(stY(stBest.t.wins) + stY(stWorst.t.wins)) / 2 + 48} className="nba-st-gap-note nba-wide-only">{`${seasonGap("2023-24")} in 2023–24`}</text>
+            <text x={stX(29) + 60} y={(stY(stBest.t.wins) + stY(stWorst.t.wins)) / 2 + 64} className="nba-st-gap-note nba-wide-only">{`${seasonGap("2024-25")} in 2024–25`}</text>
           </g>
 
           {/* Ranking: a stem from the 100% line to each team's dot, team codes along the bottom */}
@@ -637,7 +649,7 @@ export function NbaScrolly() {
               <path d={`M${GX0} ${yAtt(v)}H${GX1}`} className="nba-ggrid" />
               <text x={GX0 - 10} y={yAtt(v) + 4} textAnchor="end" className="nba-gtick">{fmt(v)}</text>
             </g>)}
-            <text x={GX0 - 10} y={T - 26} className="nba-gtitle">Average home crowd</text>
+            <text x={GX0 - 10} y={T - 12} className="nba-gtitle nba-wide-only">Average home crowd</text>
           </g>
 
           <g className="nba-layer" style={{ opacity: on("reveal") }}>
@@ -654,11 +666,11 @@ export function NbaScrolly() {
               const y = yAtt(Math.max(15000, Math.min(21000, lineAt(guess, G_HI))));
               const fitY = yAtt(lineAt(FIT_SLOPE, G_HI));
               const ly = layout === "reveal" && Math.abs(y - fitY) < 46 ? (y < fitY ? fitY - 46 : fitY + 46) : y;
-              return <text key={`guess-${per10(guess)}`} x={xG(G_HI) + 14} y={ly - 4} className="nba-endlabel"><tspan x={xG(G_HI) + 14} className="nba-endlabel-num">{per10(guess)}</tspan><tspan x={xG(G_HI) + 14} dy="1.35em">your guess</tspan></text>;
+              return <text key={`guess-${per10(guess)}`} x={xG(G_HI) + 14} y={ly - 4} className="nba-endlabel"><tspan x={xG(G_HI) + 14} className="nba-endlabel-num">{per10(guess)}</tspan><tspan x={xG(G_HI) + 14} dy="1.35em" className="nba-wide-only">fans a game</tspan><tspan x={xG(G_HI) + 14} dy="1.2em" className="nba-wide-only">per 10 more wins</tspan><tspan x={xG(G_HI) + 14} dy="1.35em" className="nba-narrow-only">per 10 wins</tspan><tspan x={xG(G_HI) + 14} dy="1.2em" className="nba-endlabel-who">your guess</tspan></text>;
             })()}
           </g>
           <g className="nba-layer" style={{ opacity: on("reveal") }}>
-            <text x={xG(G_HI) + 14} y={yAtt(lineAt(FIT_SLOPE, G_HI)) - 4} className="nba-endlabel is-acc"><tspan x={xG(G_HI) + 14} className="nba-endlabel-num">{per10(FIT_SLOPE)}</tspan><tspan x={xG(G_HI) + 14} dy="1.35em">actual</tspan></text>
+            <text x={xG(G_HI) + 14} y={yAtt(lineAt(FIT_SLOPE, G_HI)) - 4} className="nba-endlabel is-acc"><tspan x={xG(G_HI) + 14} className="nba-endlabel-num">{per10(FIT_SLOPE)}</tspan><tspan x={xG(G_HI) + 14} dy="1.35em" className="nba-wide-only">fans a game</tspan><tspan x={xG(G_HI) + 14} dy="1.2em" className="nba-wide-only">per 10 more wins</tspan><tspan x={xG(G_HI) + 14} dy="1.35em" className="nba-narrow-only">per 10 wins</tspan><tspan x={xG(G_HI) + 14} dy="1.2em" className="nba-endlabel-who">actual</tspan></text>
           </g>
           <g className="nba-layer" style={{ opacity: on("guess") }}>
             <g transform={`translate(${xG(guessEnd)} ${yAtt(guess === null ? PIVOT_A : lineAt(guess, guessEnd))})`} className="nba-handle">
@@ -721,7 +733,7 @@ export function NbaScrolly() {
               return <g key={k} className={`nba-pm-row is-${item.direction}${hot ? " is-hover" : ""}`}>
                 {!flat && <path d={`M${PM_X0} ${y}H${end}`} className="nba-pm-bar" />}
                 <text x={up ? PM_X0 - 12 : PM_X0 + 12} y={y + 4} textAnchor={up ? "end" : "start"} className={`nba-pm-team${ends}`}>
-                  <tspan className="nba-pm-abbr">{item.team}</tspan><tspan className="nba-pm-yr"> {yr(item.to)}</tspan><tspan className="nba-pm-won"> +{won} W</tspan>
+                  <tspan className="nba-pm-abbr">{item.team}</tspan><tspan className="nba-pm-yr">{` ${yr(item.to)}`}</tspan><tspan className="nba-pm-won">{` +${won} W`}</tspan>
                 </text>
                 {!flat && <text x={up ? end + 10 : end - 10} y={y + 4} textAnchor={up ? "start" : "end"} className={`nba-pm-val${ends}`}>{signed(change)}</text>}
                 {flat && <text x={PM_X0 + 112} y={y + 4} className="nba-pm-flat nba-wide-only">no change</text>}
@@ -760,37 +772,29 @@ export function NbaScrolly() {
             <text x={SEAT_CX - 74} y={518} className="nba-seat-sub">= 100 seats; 181 squares, the last holds 64</text>
           </g>
 
-          {/* Calendar: Pistons home games */}
-          <g className="nba-layer nba-cal" style={{ opacity: on("calendar") }}>
-            <rect x={CAL_X - 6} y={calY(4) - 3} width={calendarWeeks * CAL_STEP + 8} height={3 * CAL_STEP + 2} rx={6} className="nba-cal-weekend" />
-            {DAY_NAMES.map((d, k) => <text key={d} x={CAL_X - 12} y={calY(k) + 17} textAnchor="end" className={`nba-cal-day${k >= 4 ? " is-acc" : ""}`}>{d}</text>)}
-            {([[0, "Oct"], ...calendarMonths] as [number, string][]).map(([week, name]) => <text key={name} x={calX(week)} y={CAL_Y - 12} className={`nba-cal-month${week === 0 ? " nba-wide-only" : ""}`}>{name}</text>)}
-            {calendarDays.filter(d => !gameAt.has(gameKey(d.week, d.dow))).map(d => (
-              <rect key={gameKey(d.week, d.dow)} x={calX(d.week)} y={calY(d.dow)} width={CAL_CELL} height={CAL_CELL} rx={4} className="nba-cal-empty" />
-            ))}
-            {pistonsGames.map((g, k) => (
-              <g key={g.date} className={`nba-cal-game${hoverGame === k ? " is-hover" : ""}`}
-                onPointerEnter={() => setHoverGame(k)} onPointerLeave={() => setHoverGame(null)}>
-                <rect x={calX(g.week)} y={calY(g.dow)} width={CAL_CELL} height={CAL_CELL} rx={4}
-                  className={g.sellout ? "is-sellout" : ""} style={g.sellout ? undefined : { fillOpacity: gameShade(g.att) }} />
-                {g.gift && <circle cx={calX(g.week) + CAL_CELL / 2} cy={calY(g.dow) + CAL_CELL / 2} r={3.4} className="nba-cal-gift" />}
-              </g>
-            ))}
-            <text x={calX(0)} y={calY(6) + 58} className="nba-cal-stat is-acc">12 of 17</text>
-            <text x={calX(0)} y={calY(6) + 80} className="nba-cal-label"><tspan className="nba-wide-only">Friday–Sunday games sold out</tspan><tspan className="nba-narrow-only">Fri–Sun sold out</tspan></text>
-            <text x={calX(8)} y={calY(6) + 58} className="nba-cal-stat">6 of 23</text>
-            <text x={calX(8)} y={calY(6) + 80} className="nba-cal-label"><tspan className="nba-wide-only">Monday–Thursday games sold out</tspan><tspan className="nba-narrow-only">Mon–Thu sold out</tspan></text>
-            <text x={calX(16)} y={calY(6) + 58} className="nba-cal-stat">6 of 14 · 6 of 12</text>
-            <text x={calX(16)} y={calY(6) + 80} className="nba-cal-label"><tspan className="nba-wide-only">giveaway nights · no promotion</tspan><tspan className="nba-narrow-only">giveaway · none</tspan></text>
-            <g className="nba-cal-legend">
-              <rect x={calX(0)} y={CAL_Y - 70} width={14} height={14} rx={3} className="is-sellout" />
-              <text x={calX(0) + 20} y={CAL_Y - 58}>Sold out (official game book)</text>
-              <rect x={calX(8) + 4} y={CAL_Y - 70} width={14} height={14} rx={3} style={{ fillOpacity: 0.25 }} />
-              <rect x={calX(8) + 20} y={CAL_Y - 70} width={14} height={14} rx={3} style={{ fillOpacity: 0.75 }} />
-              <text x={calX(8) + 40} y={CAL_Y - 58}>Not sold out: lighter = smaller crowd</text>
-              <circle cx={calX(18) + 7} cy={CAL_Y - 63} r={3.4} className="nba-cal-gift is-key" />
-              <text x={calX(18) + 18} y={CAL_Y - 58}>Giveaway</text>
+          {/* Icon array: Pistons home games, 2025–26 */}
+          <g className="nba-layer nba-ia" style={{ opacity: on("calendar") }}>
+            <g className="nba-ia-key nba-wide-only-g">
+              <rect x={IA_X0} y={88} width={13} height={22} rx={3} className="is-on" /><text x={IA_X0 + 22} y={104}>Sold out</text>
+              <rect x={IA_X0 + 110} y={88} width={13} height={22} rx={3} className="is-off" /><text x={IA_X0 + 132} y={104}>Not sold out</text>
+              <text x={IA_X0 + 250} y={104} className="nba-wide-only">One tile per home game</text>
             </g>
+            {IA_ROWS.map(row => {
+              const sold = row.games.filter(d => d.g.sellout).length, n = row.games.length;
+              return <g key={row.key} className={`nba-ia-row is-${row.tone}`}>
+                <text x={L - 12} y={row.y - 6} className="nba-ia-name nba-wide-only">{row.name}</text>
+                <text x={IA_X0} y={row.y - IA_TH / 2 - 14} className="nba-ia-name nba-narrow-only">{`${row.short} · ${sold} of ${n} sold out`}</text>
+                <text x={L - 12} y={row.y + 18} className="nba-ia-count nba-wide-only">{`${n} home games`}</text>
+                {row.games.map(({ g, k }, j) => (
+                  <rect key={g.date} x={IA_X0 + j * IA_STEP} y={row.y - IA_TH / 2} width={IA_TW} height={IA_TH} rx={3.5}
+                    className={`nba-ia-tile ${g.sellout ? "is-on" : "is-off"}${hoverGame === k ? " is-hover" : ""}`}
+                    onPointerEnter={() => setHoverGame(k)} onPointerLeave={() => setHoverGame(null)} />
+                ))}
+                <path d={`M${IA_X0 - 2} ${row.y + IA_TH / 2 + 10}H${IA_X0 + sold * IA_STEP - IA_STEP + IA_TW + 2}`} className="nba-ia-run" />
+                <text x={IA_STAT_X} y={row.y + 8} className="nba-ia-stat nba-wide-only">{`${sold} of ${n}`}</text>
+                <text x={IA_STAT_X} y={row.y + 30} className="nba-ia-pct nba-wide-only">{`sold out · ${Math.round(sold / n * 100)}%`}</text>
+              </g>;
+            })}
           </g>
 
           {dots.map((d, i) => (
@@ -804,8 +808,12 @@ export function NbaScrolly() {
             const mine = teamSeasons.map((t, i) => ({ t, i })).filter(d => d.t.team === team);
             const pts = mine.map(d => dots[d.i]);
             return <g className="nba-hover" aria-hidden="true">
+              {layout === "records" && (() => { const t = teamSeasons[hover], p = dots[hover]; return <g>
+                <circle cx={p.x} cy={p.y} r={12} />
+                <text x={p.x} y={p.y - 20} textAnchor="middle">{`${t.team} ${t.wins}–${82 - t.wins}`}</text>
+              </g>; })()}
               {layout !== "records" && <path d={`M${pts.map(p => `${p.x} ${p.y}`).join("L")}`} />}
-              {mine.map(({ t, i }) => <g key={i}>
+              {layout !== "records" && mine.map(({ t, i }) => <g key={i}>
                 <circle cx={dots[i].x} cy={dots[i].y} r={10} />
                 <text x={dots[i].x + 13} y={dots[i].y - 9}>{seasonLabel(t.season).slice(2)}</text>
               </g>)}
@@ -815,12 +823,24 @@ export function NbaScrolly() {
             <circle className="nba-hover-ring" cx={dots[hover].x} cy={dots[hover].y} r={dots[hover].r + 4} aria-hidden="true" />
           )}
 
+          {/* What each chart shows: one quiet line at the top left, there for the whole step */}
+          {steps[active].head && (
+            <text key={`head-${active}`} x={L - 12} y={40} className="nba-chart-head">
+              <tspan className="nba-wide-only">{steps[active].head![0]}</tspan><tspan className="nba-narrow-only">{steps[active].head![1]}</tspan>
+            </text>
+          )}
+
           {/* Annotations, one group per step */}
           <g className="nba-annot nba-labels" style={{ opacity: on("records") }}>
-            {extremes.map(i => {
-              const p = swarm.get(i)!, t = teamSeasons[i];
-              const top = Math.min(...[...swarm.values()].filter(q => Math.abs(q.x - p.x) < SWARM_GAP && Math.abs(q.y - p.y) < 60).map(q => q.y));
-              return <text key={i} x={p.x} y={top - 14} textAnchor="middle" className="is-acc">{t.team} {t.wins}</text>;
+            {/* Best and worst records as solid tags lifted clear of the neighbouring columns, with a short leader down to the bar */}
+            {[stBest, stWorst].flatMap(d => [{ ...d, big: false }, { ...d, big: true }]).map(({ t, i, big }, n) => {
+              const cx = stX(stCol.get(t.team)!), top = stY(t.wins) - ST_W / 2, w = big ? 158 : 86, h = big ? 44 : 24;
+              const first = i === stBest.i, left = first ? cx - ST_W / 2 - 2 : cx + ST_W / 2 + 2 - w, y = top - (big ? 34 : 22) - h;
+              return <g key={n} className={`nba-st-tag${big ? " is-big nba-narrow-only-g" : " nba-wide-only-g"}`}>
+                <path d={`M${cx} ${y + h}V${top - 3}`} />
+                <rect x={left} y={y} width={w} height={h} rx={h / 2} />
+                <text x={left + w / 2} y={y + h / 2 + (big ? 9 : 5)} textAnchor="middle">{`${t.team} ${t.wins}–${82 - t.wins}`}</text>
+              </g>;
             })}
           </g>
           <g className="nba-annot nba-labels" style={{ opacity: on("map") }}>
@@ -931,7 +951,6 @@ export function NbaScrolly() {
         </svg>
         </div>
 
-        <p className="nba-chart-title" ref={chartTitle} aria-live="polite">{steps[active].chartTitle ?? ""}</p>
 
         {tip && <div className="nba-tip" style={{ left: tip.left, top: tip.top }} role="status">
           {tip.change ? <>
