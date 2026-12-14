@@ -70,7 +70,7 @@ function RecordPlot({teams}: {teams:Team[]}) {
   const {active,bind} = useInspection<Team>();
   const low = teams[0], high = teams[teams.length-1];
   const record = (t:Team) => `${t.wins}–${82-t.wins}`;
-  const info = (t:Team) => `${t.name} · ${t.wins} wins, ${82-t.wins} losses · ${(t.wins/82*100).toFixed(1)}% won`;
+  const stats = (t:Team) => `${t.wins} wins, ${82-t.wins} losses · ${(t.wins/82*100).toFixed(1)}% won`;
   return <>
     <div className="sr-match">
       <div>{low.name}<strong>{record(low)}</strong></div>
@@ -79,12 +79,16 @@ function RecordPlot({teams}: {teams:Team[]}) {
     </div>
     <div className="sr-bars">
       {[0, 41, 82].map(w=><div key={w} className="sr-tick" style={{bottom:w/82*100+"%"}}><span>{w}</span></div>)}
-      {teams.map((t,i)=><button key={t.team} {...bind(t,info(t))}>
-        <i style={{height:t.wins/82*100+"%",animationDelay:i*12+"ms"}}/>
+      {teams.map((t,i)=><button key={t.team} {...bind(t,`${t.name} · ${stats(t)}`)}>
+        <i data-wins={t.wins} aria-hidden="true" style={{height:t.wins/82*100+"%",animationDelay:i*12+"ms"}}/>
         <span>{t.team}</span>
       </button>)}
     </div>
-    <Detail text={active ? info(active) : undefined} hint="One bar per team · Hover or tap to see the record."/>
+    <div className="sf-detail" role="status">
+      <span key={active?.team ?? "hint"}>{active ? <>
+        <b>{active.name}</b> · {stats(active)}
+      </> : "One bar per team · Hover or tap to see the record."}</span>
+    </div>
   </>;
 }
 
@@ -184,7 +188,7 @@ function Changes() {
         </button>)}</div>
       </div>;
     })}
-    <Detail text={active ? changeInfo(active) : undefined} hint="One mark per season. Hover or tap for the change in wins and fans."/>
+    <Detail text={active ? changeInfo(active) : undefined} hint="Each mark is one team’s season with more wins than the year before."/>
   </section>;
 }
 
@@ -242,7 +246,7 @@ function Fans() {
       </div>)}
     </div>
     <div className="sf-guest"><Icon kind="badge"/><span><b>Invited guests</b> may come for a client or coworker, whatever the team’s record.</span></div>
-    <div className="sf-source">Wider bands mean more frequent visits. Illustration from Galen Trail’s interview, not measured rates.</div>
+    <div className="sf-source">Interview illustration · Band width suggests frequency. Trail did not estimate attendance rates.</div>
     <Detail text={active?.note} hint="Hover or tap a ribbon to see what brings each group back."/>
   </section>;
 }
@@ -299,6 +303,10 @@ function Demand() {
         {[0,1,2,3,4,5].map(k=><path key={k} d="M18 9 Q200 218 382 9" transform={`translate(200 0) scale(${1-k*.097}) translate(-200 0)`} stroke="currentColor" strokeWidth="8" strokeDasharray="2 1" pathLength="120" fill="none"/>)}
       </svg>
       <strong>18,064</strong><span>per game · 100% of capacity</span>
+    </div>
+    <div className="sf-demand-notes">
+      <div><Icon kind="group"/><span><b>Denver</b> After the title, groups had fewer seats to choose from.</span></div>
+      <div><Icon kind="ticket"/><span><b>Golden State</b> As demand eased, the team held ticket prices flat.</span></div>
     </div>
   </section>;
 }

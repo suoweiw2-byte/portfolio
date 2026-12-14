@@ -49,7 +49,7 @@ const steps: Step[] = [
   },
   {
     layout: "share", mode: "margin", kicker: "04 · Full houses",
-    title: "Winning shows up as sellouts.",
+    title: "Winning teams get closer to capacity.",
     body: <>Arenas hold anywhere from under 17,000 fans to nearly 21,000, so a raw crowd says as much about the building as the team. Count how often a team averaged at least 99% of capacity instead. Teams under 30 wins managed it in <Hl>24%</Hl> of their seasons. Teams with 50 or more managed it in <Hl>72%</Hl>.</>,
   },
   {
@@ -98,7 +98,7 @@ const steps: Step[] = [
     layout: "calendar", mode: "band-bottom", kicker: "11 · One season, night by night",
     chartTitle: "Detroit sold out more often on weekends.",
     title: "A 60-win season, sold out mostly on weekends.",
-    body: <>The Pistons won 60 games in 2025–26, yet sold out only 18 of 40 home games in Detroit. Friday through Sunday, <Hl>12 of 17 games</Hl> sold out. Monday through Thursday, just 6 of 23 did. Giveaway nights sold out 6 times in 14 games, compared with 6 in 12 games without a promotion. For fans who would come anyway, Trail said, a giveaway is a reward, not a reason to buy.</>,
+    body: <>The Pistons won 60 games in 2025–26, yet sold out only 18 of 40 home games in Detroit. Friday through Sunday, <Hl>12 of 17 games</Hl> sold out. Monday through Thursday, just 6 of 23 did. Seven of 15 giveaway nights sold out, compared with six of 12 nights without a promotion. For fans who would come anyway, Trail said, a giveaway is a reward, not a reason to buy.</>,
   },
   {
     layout: "timeline", mode: "band-top", kicker: "12 · When fans decide",
@@ -115,7 +115,7 @@ const steps: Step[] = [
   {
     layout: "end", variant: "closing",
     title: "So, how much does winning matter?",
-    body: <>Some. Ten more wins went with about 345 more fans a game. Winning teams were also far more likely to fill their arenas. But a ticket sold doesn’t tell us who walked through the door, or who still wanted a seat after the last one sold. Winning’s bigger payoff may be slower. Asked what turns a casual fan into a loyal one, Trail said, “If I had to pick one, I’d probably say success.”</>,
+    body: <>Some. Ten more wins went with about 345 more fans a game. Winning teams were also far more likely to average at least 99% of capacity. But a ticket sold doesn’t tell us who walked through the door, or who still wanted a seat after the last one sold. Winning’s bigger payoff may be slower. Asked what turns a casual fan into a loyal one, Trail said, “If I had to pick one, I’d probably say success.”</>,
   },
 ];
 
@@ -149,7 +149,11 @@ const details = teamSeasons.map((t, i) => {
   return { i, winRank, crowdRank, prev };
 });
 
-/* Map and ranking use 2025–26. Color bins: full (99%+), nearly full (95–99%), under 95%. */
+/* Map and ranking use 2025–26. Color bins: full (99%+), nearly full (95% to under 99%), under 95%. */
+// Separate neighbouring metro circles while keeping their areas proportional.
+const mapShift: Record<string, [number, number]> = {
+  BKN: [-15, -22], NYK: [13, 6], PHI: [0, 7], LAC: [-11, 8], LAL: [9, -7], MIL: [0, -6],
+};
 const shareTone = (s: number) => (s >= 0.99 ? "acc" : s >= 0.95 ? "ink" : "mut");
 /* The page is the floor: a full NBA court drawn to the rulebook, in feet, running down the screen.
    Scrolling through the story travels it baseline to baseline: tip-off under one basket, the answer under the other.
@@ -245,8 +249,9 @@ function chartLevel(step: number, p: number) {
 const ease = (x: number) => (x < 0.5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2);
 
 export function NbaScrolly() {
+  const [wide, setWide] = useState(false);
   const [active, setActive] = useState(0);
-  const [point, setPoint] = useState<{left:number; top:number; i:number; layout:Layout} | null>(null);
+  const [point, setPoint] = useState<{left:number; top:number; s:number; i:number; layout:Layout} | null>(null);
   /* The reader's guess, as fans per extra win; null until they draw. */
   const [guess, setGuess] = useState<number | null>(null);
   const [guessEnd, setGuessEnd] = useState(66);
@@ -289,9 +294,16 @@ export function NbaScrolly() {
         const edgeY = PAD_Y * ft;
         floor.current.style.transform = `translate(${(w - wid) / 2}px, ${-edgeY - Math.max(0, len - 2 * edgeY - h) * f}px)`;
       }
+      const narrow = window.innerWidth <= 760;
+      setWide(!narrow);
+      // On desktop trim the pause after the caption, keeping more time for reading.
+      if (!narrow && !docked(current) && current > 0 && current < steps.length - 1 &&
+          !["share", "full"].includes(steps[current].layout)) {
+        progress = progress < .64 ? progress * .42 / .64 : .42 + (progress - .64) * .58 / .36;
+      }
       const level = textLevel(current, progress), cl = chartLevel(current, progress);
       const eased = reduce ? (cl > 0.5 ? 1 : 0) : ease(cl);
-      const mode = modeOf(current), narrow = window.innerWidth <= 760;
+      const mode = modeOf(current);
       const edge = current === 0 || current === steps.length - 1;
       if (chartWrap.current) {
         const { t, o } = edge ? { t: "none", o: 1 } : chartMove(mode, eased, narrow);
@@ -326,6 +338,13 @@ export function NbaScrolly() {
     return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); };
   }, []);
 
+  function jumpTo(i: number) {
+    const el = spacerRefs.current[i];
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top + (i === 0 ? 0 : el.offsetHeight * .32 - innerHeight / 2), behavior: "instant" });
+  }
+
   const layout = steps[active].layout;
 
   /* Pointer → chart units → slope of a line through the league-average point. */
@@ -355,6 +374,7 @@ export function NbaScrolly() {
   };
   const on = (...names: Layout[]) => (names.includes(layout) ? 1 : 0);
 
+  const mapScale = wide ? .74 : 1;
   const dots = useMemo(() => teamSeasons.map((t, i) => {
     const occ = share(t), latest = t.season === LATEST;
     let x = xW(t.wins), y = yOcc(occ), r = 5.5, opacity = 0.55, tone = "ink";
@@ -362,16 +382,21 @@ export function NbaScrolly() {
       case "intro": opacity = 0.13; break;
       case "records": opacity = 0; break;
       case "guess": x = xG(t.wins); y = yAtt(t.attendance); r = 4.5; opacity = 0; break;
-      case "reveal": { const key = i === PHI || i === LAC; x = xG(t.wins); y = yAtt(t.attendance); r = key ? 6.5 : 4.5; tone = key ? "acc" : "ink"; opacity = key ? 1 : 0.32; break; }
+      case "reveal": { const key = i === PHI || i === LAC; x = xG(t.wins); y = yAtt(t.attendance); r = key ? 6.5 : 4.5; tone = key ? "acc" : "ink"; opacity = key ? 1 : wide ? .64 : .32; break; }
       case "full": case "share": opacity = 0; break;
-      case "map": { const g = geo[t.team]; x = g.x; y = g.y; r = g.r; tone = shareTone(occ); opacity = latest ? 0.8 : 0; break; }
+      case "map": {
+        const g = geo[t.team], shift = wide ? mapShift[t.team] : undefined;
+        x = g.x + (shift?.[0] ?? 0); y = g.y + (shift?.[1] ?? 0); r = g.r * mapScale;
+        tone = shareTone(occ); opacity = latest ? (wide ? .96 : .8) : 0;
+        break;
+      }
       case "rank": case "demand": case "seats": case "end":
       case "slope": opacity = 0; break;
       case "dim": opacity = 0.07; break;
       case "fans": case "calendar": case "timeline": opacity = 0; break;
     }
     return { x, y, r, opacity, tone };
-  }), [layout]);
+  }), [layout, wide, mapScale]);
 
   const interactive = ["reveal", "map"].includes(layout);
   const showAtt = false;
@@ -391,6 +416,8 @@ export function NbaScrolly() {
   };
   const tip = point && point.layout === layout ? { ...point, t: teamSeasons[point.i] } : null;
   const hover = tip?.i ?? null;
+  const mapTip = tip && wide && layout === "map";
+  const placeBelow = mapTip && tip.top < 210;
   const hint = ({
     guess: "Drag on the chart, or focus it and use the arrow keys. Then keep scrolling.",
     reveal: "Hover over any dot to see the team; its other seasons light up.",
@@ -484,9 +511,15 @@ export function NbaScrolly() {
             <text x={xG(50) + 12} y={yAtt(teamSeasons[LAC].attendance) + 5} className="is-acc">Clippers, 50 wins</text>
           </g>
 
+          {wide && layout === "map" && [["LAL", "LAC"], ["NYK", "BKN"]].map(([a, b]) => (
+            <line key={a} className="nba-metro-link" stroke="var(--sub)" strokeWidth={1.5} pointerEvents="none"
+              x1={geo[a].x + mapShift[a][0]} y1={geo[a].y + mapShift[a][1]}
+              x2={geo[b].x + mapShift[b][0]} y2={geo[b].y + mapShift[b][1]} />
+          ))}
           {dots.map((d, i) => (
-            <circle key={i} r={d.r} className={`nba-dot is-${d.tone}`}
-              style={{ ...({ r: d.r } as object), transform: `translate(${d.x}px, ${d.y}px)`, opacity: d.opacity, transitionDelay: layout === "reveal" || layout === "map" ? `${(i % 30) * 14}ms` : "0ms" }}
+            <circle key={i} r={d.r} className={`nba-dot is-${d.tone}${layout === "map" && wide && d.opacity ? " nba-bubble" : ""}`}
+              style={{ ...({ r: d.r } as object), pointerEvents: !d.opacity ? "none" : undefined, transform: `translate(${d.x}px, ${d.y}px)`, opacity: d.opacity, animationDelay: layout === "map" && wide ? `${Math.round(90 + d.x * .65)}ms` : undefined,
+                transitionDelay: layout === "reveal" || (layout === "map" && !wide) ? `${(i % 30) * 14}ms` : "0ms" }}
               onPointerEnter={() => showTeam(i)} onPointerLeave={() => setPoint(null)} />
           ))}
 
@@ -515,13 +548,18 @@ export function NbaScrolly() {
 
           {/* Annotations, one group per step */}
           <g className="nba-annot nba-labels" style={{ opacity: on("map") }}>
+            {wide ? <>
+              <path d="M605 479 v15 l-12 12 M799 285 l22 22 h14" fill="none" stroke="var(--sub)" />
+              <text x={543} y={525}>New Orleans<tspan x={543} dy="1.4em">0.97M · <tspan className="map-rate">98% full</tspan></tspan></text>
+              <text x={843} y={312}>Washington<tspan x={843} dy="1.4em">6.5M · <tspan className="map-rate">79% full</tspan></tspan></text>
+            </> : <>
             <text x={geo.NOP.x - 50} y={geo.NOP.y + 40} className="is-acc"><tspan x={geo.NOP.x - 50}>New Orleans · 0.97 million</tspan><tspan x={geo.NOP.x - 50} dy="1.2em">98% full</tspan></text>
             <text x={geo.WAS.x + 24} y={geo.WAS.y + 22} className="is-acc"><tspan x={geo.WAS.x + 24}>Washington<tspan className="nba-wide-only"> · 6.5 million</tspan></tspan><tspan x={geo.WAS.x + 24} dy="1.2em">79% full</tspan></text>
-            <text x={geo.NYK.x + 34} y={geo.NYK.y + 18} className="nba-wide-only">New York · 20.1 million</text>
+            </>}
           </g>
           <g className="nba-map-legend" style={{ opacity: on("map") }}>
             <text x={96} y={418} className="nba-legend-head">2025–26 crowd vs. capacity</text>
-            {[["acc", "99% or more"], ["ink", "95–99%"], ["mut", "Under 95%"]].map(([tone, label], k) => (
+            {[["acc", "99% or more"], ["ink", "95% to under 99%"], ["mut", "Under 95%"]].map(([tone, label], k) => (
               <g key={tone}>
                 <circle cx={104} cy={438 + k * 24} r={7} className={`nba-legend-dot is-${tone}`} />
                 <text x={118} y={443 + k * 24}>{label}</text>
@@ -531,7 +569,7 @@ export function NbaScrolly() {
               <text x={96} y={516} className="nba-legend-head">Metro population</text>
               {mapLegend.map((m, k) => (
                 <g key={m.pop}>
-                  <circle cx={110 + [0, 40, 104][k]} cy={578 - m.r} r={m.r} className="nba-legend-size" />
+                  <circle cx={110 + [0, 40, 104][k]} cy={578 - m.r * mapScale} r={m.r * mapScale} className="nba-legend-size" />
                   <text x={110 + [0, 40, 104][k]} y={596} textAnchor="middle">{m.pop >= 1e7 ? "20M" : `${m.pop / 1e6}M`}</text>
                 </g>
               ))}
@@ -541,8 +579,21 @@ export function NbaScrolly() {
         </div>
 
 
-        {tip && <div className="nba-tip" style={{ left: tip.left, top: tip.top }} role="status">
-          {layout === "map" ? <>
+        {tip && <div className="nba-tip" data-layout={layout} style={{
+          left: mapTip ? `clamp(136px, ${tip.left}px, calc(100% - 136px))` : tip.left,
+          top: placeBelow ? tip.top + 2 * dots[tip.i].r * tip.s : tip.top,
+          transform: placeBelow ? "translate(-50%, 16px)" : undefined,
+        }} role="status">
+          {mapTip ? <>
+            <strong>{tip.t.name}</strong>
+            <span>{geo[tip.t.team].arena} · {seasonLabel(tip.t.season)}</span>
+            <dl>
+              <dt>Metro population</dt><dd>{millions(geo[tip.t.team].pop)}</dd>
+              <dt>Record</dt><dd>{tip.t.wins}–{82 - tip.t.wins}</dd>
+              <dt>Avg. crowd</dt><dd>{fmt(tip.t.attendance)}</dd>
+              <dt>Capacity filled</dt><dd>{(share(tip.t)*100).toFixed(1)}%</dd>
+            </dl>
+          </> : layout === "map" ? <>
             <strong>{tip.t.name}</strong>
             <span className="nba-tip-sub">{geo[tip.t.team].arena} · {seasonLabel(tip.t.season)}</span>
             <span><b>{millions(geo[tip.t.team].pop)}</b> people in the {geo[tip.t.team].metro} area</span>
@@ -565,6 +616,7 @@ export function NbaScrolly() {
             <p className="nba-kicker">A data story · NBA · 2023–24 to 2025–26</p>
             <h1>How much does winning matter for <em>NBA attendance?</em></h1>
             <p className="nba-dek">Winning teams are supposed to pack their arenas. Three seasons of home crowds, and the people who sell the tickets, tell a more complicated story.</p>
+            <p className="nba-scope">30 teams · 3 seasons · 90 team-seasons · 3 interviews</p>
             <p className="nba-byline">By Suowei Wu · December 2026</p>
             <p className="nba-scroll-cue">Scroll to begin <span aria-hidden="true">↓</span></p>
           </header>
@@ -581,6 +633,14 @@ export function NbaScrolly() {
           </div>
         ))}
 
+        <nav aria-label="Story chapters" className="nba-chapters">
+          {steps.map((step, i) => (
+            <button key={step.layout} type="button" aria-current={active === i ? "step" : undefined}
+              onClick={() => jumpTo(i)}>
+              <span>{step.kicker ?? (i === 0 ? "Introduction" : "Conclusion")}</span>
+            </button>
+          ))}
+        </nav>
         <ol className="nba-progress" aria-hidden="true">
           {steps.slice(1).map((_, i) => <li key={i} className={active === i + 1 ? "is-active" : active > i + 1 ? "is-done" : ""} />)}
         </ol>
