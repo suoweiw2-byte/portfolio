@@ -18,11 +18,11 @@ function player() {
     addEventListener(name, handler) { listeners.set(name, handler); },
     removeEventListener(name) { listeners.delete(name); },
   };
-  const module = { exports: {} };
+  const playbackExports = {};
   vm.runInNewContext(ts.transpileModule(source, {
     compilerOptions: { module: ts.ModuleKind.CommonJS },
   }).outputText, {
-    exports: module.exports,
+    exports: playbackExports,
     require() { return { useEffect(effect) { cleanup = effect(); } }; },
     document,
     IntersectionObserver: class {
@@ -31,7 +31,7 @@ function player() {
       disconnect() {}
     },
   });
-  module.exports.useViewportPlayback({ current: video });
+  playbackExports.useViewportPlayback({ current: video });
   return {
     video, document, listeners,
     get paused() { return paused; },
@@ -80,4 +80,20 @@ test("walkthrough metadata precedes media data for progressive playback", () => 
     assert.ok(bytes.indexOf("moov") > 0);
     assert.ok(bytes.indexOf("moov") < bytes.indexOf("mdat"));
   }
+});
+
+test("Linden media can start progressively within the static asset size limit", () => {
+  const folder = new URL("../public/when-the-linden-blooms/", import.meta.url);
+  for (const file of ["When-the-Linden-Blooms-720p.mp4", "Growing-Up-muted.mp4", "Bloom-muted.mp4"]) {
+    const bytes = readFileSync(new URL(file, folder));
+    assert.ok(bytes.length <= 25 * 1024 * 1024, file);
+    assert.ok(bytes.indexOf("moov") > 0 && bytes.indexOf("moov") < bytes.indexOf("mdat"), file);
+  }
+  const timings = ["en", "zh"].map(lang => {
+    const vtt = readFileSync(new URL(`When-the-Linden-Blooms.${lang}.vtt`, folder), "utf8");
+    assert.match(vtt, /^WEBVTT/);
+    return vtt.split(/\r?\n/).filter(line => line.includes(" --> "));
+  });
+  assert.ok(timings[0].length > 0);
+  assert.deepEqual(timings[0], timings[1]);
 });

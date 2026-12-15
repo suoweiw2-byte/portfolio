@@ -32,13 +32,40 @@ test("server-renders the portfolio homepage", async () => {
   assert.match(html, /<title>Suowei Wu — Product &amp; Experience Designer<\/title>/);
   assert.match(html, /Product &amp; Experience Designer/);
   assert.match(html, /Selected Work/);
-  assert.match(html, /<h1 id="orbit-hero-title"><b>From first glance<\/b> <span>to first click\.<\/span><\/h1>/);
-  assert.match(html, /aria-label="Explore three work categories"/);
+  assert.match(html, /<h1 id="poster-title"><span class="sr-only">Suowei Wu<\/span>/);
+  assert.match(html, /aria-label="Selected projects"/);
+  assert.match(html, /aria-label="Pause carousel"/);
+  assert.doesNotMatch(html, /poster-controls|Scroll to zoom|Drag to rotate/);
+  assert.match(html, /aria-label="Filter selected work"/);
+  assert.match(html, /href="\/when-the-linden-blooms"/);
+  assert.match(html, /src="\/when-the-linden-blooms\/Stills\/17-homecoming.jpg"/);
+  assert.match(html, /Play Cigarettes/);
+  assert.match(html, /href="\/nba-attendance"/);
   assert.match(html, /id="work"/);
   assert.match(html, /href="https:\/\/www\.linkedin\.com\/in\/suowei-wu-02771b342"/);
   assert.doesNotMatch(html, /Your site is taking shape|Building your site/);
   assert.match(html, /href="\/Suowei-Wu-Resume\.pdf"/);
   assert.match(html, /href="\/portfolio-website"/);
+});
+
+test("Linden screens locally with two subtitle tracks and two silent studies", async () => {
+  const response = await render("/when-the-linden-blooms");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /<title>When the Linden Blooms — Suowei Wu<\/title>/);
+  assert.match(html, /Inspired by Linden Digital Marketing/);
+  assert.match(html, /I’ll be right here, waiting for you\./);
+  assert.match(html, /My turn to wait for you\./);
+  assert.match(html, /<video\b[^>]*controls[^>]*When-the-Linden-Blooms-720p\.mp4/);
+  for (const code of ["en", "zh"]) {
+    assert.match(html, new RegExp(`<track[^>]*When-the-Linden-Blooms[.]${code}[.]vtt`));
+  }
+  for (const name of ["Growing-Up", "Bloom"]) {
+    assert.ok(html.includes(`/${name}-muted.mp4`));
+  }
+  for (const [, path] of html.matchAll(/(?:src|poster)="(\/when-the-linden-blooms\/[^"]+)"/g)) {
+    await access(new URL(`../public${path}`, import.meta.url));
+  }
 });
 
 test("the new portfolio case renders with reachable chapter and evidence links", async () => {
