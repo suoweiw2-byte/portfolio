@@ -48,6 +48,29 @@ test("server-renders the portfolio homepage", async () => {
   assert.match(html, /href="\/portfolio-website"/);
 });
 
+test("ClipsInsight renders the design evidence, interactive controls and case navigation", async () => {
+  const response = await render("/clipsinsight");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /<h1 id="ci-title">ClipsInsight<\/h1>/);
+  assert.match(html, /aria-label="Reveal original interface"/);
+  assert.match(html, /aria-label="Rank videos by"/);
+  assert.match(html, /Views \/ followers/);
+  assert.match(html, /approximately 20 people/);
+  assert.match(html, /href="\/srd-website-redesign"/);
+  for (const flow of ["single", "bulk"]) {
+    assert.ok(html.includes(`/clipsinsight/${flow}-analysis-walkthrough.mp4`));
+  }
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const [, id] of html.matchAll(/(?:href="#|aria-controls=")([^"]+)"/g)) {
+    assert.ok(ids.includes(id), `missing destination for #${id}`);
+  }
+  for (const [, path] of html.matchAll(/src="(\/(?:clipsinsight|work)\/[^"]+)"/g)) {
+    await access(new URL(`../public${path}`, import.meta.url));
+  }
+});
+
 test("Linden screens locally with two subtitle tracks and two silent studies", async () => {
   const response = await render("/when-the-linden-blooms");
   assert.equal(response.status, 200);
