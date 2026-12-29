@@ -1,6 +1,20 @@
 # Crossover Car — narrative refinement
 
-## Current revision — ClipsInsight visual alignment
+## Current revision — Research and iteration
+
+The three [research illustrations](./RESEARCH-ART.md) move through the shortlist, a vehicle history check and an in-person visit. `ResearchRoute.tsx` keeps the relevant print visible as the reader moves in either direction. Each illustration appears with its own text on short screens, with reduced motion or when scripts are unavailable. The synthesis diagram links one listing to the three criteria. AutoCheck displays a light inspection sheet with a record trail and a separate price breakdown.
+
+The story opens with a first-time buyer comparing listings and preparing for a test drive. `JourneyArt.tsx` illustrates those moments. `CaseProcess.tsx` presents the market research, illustrated buyer scenarios from `BuyerPortrait.tsx` and team synthesis. The filter sketches are reconstructions. The prototype crops in `DriveStory.tsx` link to the original digital exports. Research and earlier designs are visible without expanding a disclosure.
+
+The original team discussion and use cases informed the two entry paths. Classroom interviews and web feedback are separate parts of the February feedback summary. The interview guide supplies prompts, while the March prompt prototype shows the initial role and budget questions. No participant counts, attributed quotes or measured improvements are claimed. Keep internal class documents out of the public site.
+
+## Previous revision — Crossover Car product views
+
+The active case uses `page.tsx`, `DriveStory.tsx` and `drive.css`. The coastal cover and both side views are AI-generated WebP illustrations. The three product views use responsive HTML and sample listing data. AutoMatch changes the preferred trip size in Comparison. The seat map switches once as it enters view and respects manual selection.
+
+The research links, original design files and campus-commute video are available in expandable sections. The earlier revisions below describe previous layouts.
+
+## Previous revision — ClipsInsight visual alignment
 
 - Retained the shared `ProjectHero`, its information order, original cover, 2026 timeline, four-designer team, lead-design ownership, and concept/prototype status.
 - Added route-scoped system-font typography, concise headings, selective emphasis on three design judgments, and white cards with subtle borders, light shadows, and 24px corners (20px on mobile).
@@ -12,7 +26,7 @@
 
 This revision supersedes the layout and interaction descriptions below.
 
-## Current revision — lead designer narrative
+## Previous revision — lead designer narrative
 
 ### Source-quality video revision
 

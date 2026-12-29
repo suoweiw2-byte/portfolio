@@ -1,205 +1,207 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ProjectHero } from "../ProjectHero";
-import { SiteFooter } from "../SiteFooter";
-import { ProjectNavigation } from "../ProjectNavigation";
-import { SrdVisual } from "./SrdVisual";
-import { SrdDemo } from "./SrdDemo";
-import "../project-navigation.css";
-import "../project-reading.css";
-import "../crossover-car/crossover-story.css";
-import "../project-unified.css";
+import { Arrow, CaseNav } from "../CaseNav";
+import { CaseHeader, Intro, NextCase } from "../DesignCase";
+import { Comparison, NavigationStudy, StudyStory } from "./DesignTour";
+import { StudyExplorer } from "./SrdDemo";
 import "./srd-reading.css";
 
 export const metadata: Metadata = {
   title: "UW Survey Research Division Website Redesign — Suowei Wu",
-  description: "A complete SRD website redesign integrating institutional background, services, research experience, and project inquiries into a client journey.",
+  description: "How I helped UW’s Survey Research Division show prospective clients what it takes to run a study, with 11 project profiles and a guided inquiry form.",
 };
 
-const questions = [
-  { title: "What does SRD offer?", body: "Services were available, but long descriptions and lists made them hard to scan." },
-  { title: "Has SRD done similar work?", body: "Project titles and acronyms lacked the population, method, and partner context needed to judge relevance." },
-  { title: "Why choose SRD?", body: "Organizational background and collaborator names were available, but their roles in establishing credibility needed a clearer hierarchy." },
-  { title: "How do I get started?", body: "Contact details already existed. The redesign connects them to the service story and adds a guided project inquiry." },
-];
+const chapters = [
+  ["context", "Overview"], ["problem", "Problem"], ["design-challenge", "Challenge"],
+  ["decisions", "Services"], ["research", "Projects"], ["contact-design", "Inquiry"],
+  ["iteration", "Iteration"], ["outcome", "Outcome"], ["reflection", "Reflection"],
+] as const;
 
-const stages = [
-  { title: "Understand services", body: "Start with SRD’s identity, capabilities, and services." },
-  { title: "Evaluate fit", body: "Use partners to establish credibility and projects to assess relevant experience." },
-  { title: "Reach out", body: "Provide a next step to contact SRD or request a quote." },
-];
+function LiveSite() {
+  return (
+    <a className="uw-live" href="https://depts.washington.edu/sdrg/survey-research-division/welcome-to-the-survey-research-division/"
+      target="_blank" rel="noopener noreferrer">Visit live site <Arrow /></a>
+  );
+}
 
-const changes = [
-  ["Background spread across page descriptions", "Institutional context and capabilities grouped in About"],
-  ["Services presented as a long inventory", "Support organized across four project stages"],
-  ["Project titles and collaborators in one list", "Institutional credibility and research experience given distinct roles"],
-  ["Direct contact details", "A guided project inquiry alongside direct contact"],
-];
+function Cover() {
+  return (
+    <>
+      <CaseHeader />
+      <section className="uw-cover dc-wide" aria-labelledby="uw-title">
+        <Image src="/srd/quad-spring.webp" alt="" fill unoptimized priority className="uw-illustration" />
+        <div className="uw-petals" aria-hidden="true">
+          {[0,1,2,3,4,5,6].map(i => <i key={i} />)}
+        </div>
+        <Link href="/#work" className="dc-back"><Arrow direction="back" /> Selected work</Link>
+        <div className="uw-lead">
+          <p className="dc-kicker">
+            <svg viewBox="0 0 40 40" width="23" height="23" fill="currentColor" aria-hidden="true">
+              {[0, 72, 144, 216, 288].map(angle =>
+                <path key={angle} transform={`rotate(${angle},20,20)`} d="M20 18C8 10 14 1 18 1L20 5L22 1C26 1 32 10 20 18Z" />)}
+            </svg>
+            Website redesign <span>/</span> 02 of 04
+          </p>
+          <h1 id="uw-title">UW Survey<br />Research Division</h1>
+          <p className="uw-deck">I co-designed and built a page where researchers can explore 11 studies and ask UW for help with their own.</p>
+          <div className="uw-actions">
+            <LiveSite />
+            <a href="#problem">The problem <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </section>
+      <dl className="dc-meta dc-wrap" id="overview">
+        <div><dt>My role</dt><dd>UX/UI Designer &amp;<br /> WordPress Developer</dd></div>
+        <div><dt>Timeline</dt><dd>Spring–Summer 2026</dd></div>
+        <div><dt>Team</dt><dd>Two designers, SRD staff<br /> and UW engineering</dd></div>
+        <div><dt>Status</dt><dd><span className="uw-dot" />Live on WordPress</dd></div>
+      </dl>
+    </>
+  );
+}
+
+function ResearchPath() {
+  return (
+    <ol className="uw-path" aria-label="Questions guiding the redesign">
+      <li>
+        <a href="#decisions">
+          <svg viewBox="0 0 44 44" aria-hidden="true">
+            <rect x="9" y="8" width="26" height="32" rx="4" fill="#e8e0ff" />
+            <rect x="16" y="4" width="12" height="8" rx="3" fill="#fff" />
+            <path d="m15 20 2 2 4-5m-6 12 2 2 4-5m4-6h4m-4 9h4" />
+          </svg>
+          <span>Services <Arrow direction="next" /></span>
+          Can you recruit families?
+        </a>
+      </li>
+      <li>
+        <a href="#research">
+          <svg viewBox="0 0 44 44" aria-hidden="true">
+            <path d="M5 10h12l4 5h15v21H5z" fill="#ffecae" />
+            <circle cx="28" cy="24" r="9" fill="#fff" />
+            <path d="m35 31 6 7m-17-13 3 2 5-6" />
+          </svg>
+          <span>Projects <Arrow direction="next" /></span>
+          Have you done this before?
+        </a>
+      </li>
+      <li>
+        <a href="#contact-design">
+          <svg viewBox="0 0 44 44" aria-hidden="true">
+            <rect x="4" y="11" width="36" height="24" rx="4" fill="#ffd8e3" />
+            <path d="m5 13 17 13 17-13M6 34l12-11m20 11L26 23" />
+          </svg>
+          <span>Inquiry <Arrow direction="next" /></span>
+          How do I get started?
+        </a>
+      </li>
+    </ol>
+  );
+}
 
 export default function SrdWebsiteRedesignPage() {
   return (
-    <main className="page-shell cc-page-shell portfolio-case project-reading-layout car-story srd-reading-page">
-      <div className="site">
-        <ProjectNavigation project="UW Survey Research Division" chapters={[
-          { id: "context", label: "Introduction" }, { id: "overview", label: "Overview" }, { id: "delivery", label: "Delivered changes" },
-          { id: "problem", label: "Problem" }, { id: "decisions", label: "Structure" },
-          { id: "about-srd", label: "Capabilities" },
-          { id: "partners", label: "Partners" }, { id: "experience", label: "Projects" },
-          { id: "contact-design", label: "Contact" },
-          { id: "outcome", label: "Reflection" },
-        ]} />
-        <article className="project-reading-article">
-          <ProjectHero title="UW Survey Research Division" number="02"
-            summary={{
-              headline: "A clear path from research services to project inquiries.",
-              contribution: "I co-designed the client journey with another designer and SRD stakeholders, implemented the agreed WordPress changes, and coordinated publishing with UW engineering.",
-              outcome: { label: "Delivered", value: "Live WordPress redesign", detail: "Existing services, institutional credibility, research experience, and contact information brought into one client journey.", href: "#delivery", linkLabel: "See what changed" },
-            }}
-            facts={[{ label: "Role", value: "UX/UI Designer & WordPress Developer" }, { label: "Timeline", value: "Spring–Summer 2026" }, { label: "Status", value: "Live · WordPress website" }]}
-            image={{ src: "/srd/srd-homepage-hero.png", width: 2334, height: 1015, alt: "SRD homepage with UW cherry blossoms, the Survey Research Division identity, and a Start a Conversation call to action." }}
-            captionLabel="Team" caption="2 Designers + SRD Stakeholders"
-            designHref="#decisions" />
+    <main className="dc-study uw-study" id="context">
+      <Cover />
+      <CaseNav project="UW Survey Research Division" chapters={chapters} />
+      <article>
+        <section className="dc-wrap dc-block" id="problem">
+          <Intro number="01" label="The problem" title="Could UW interview the same families every year?">
+            <p>For a researcher planning a long-term study, the answer could decide whether to contact UW’s Survey Research Division (SRD).</p>
+            <p>The old site listed <strong>six current projects</strong>. None of the titles said how often interviews took place. A 25-year partnership with 426 families appeared as a single line.</p>
+          </Intro>
+          <StudyStory />
 
-          <section className="project-section" id="overview" aria-labelledby="srd-overview-title">
-            <header className="srd-section-intro">
-              <p className="srd-kicker">Overview</p>
-              <h2 id="srd-overview-title">Make research services easier to evaluate.</h2>
-              <p>SRD supports academic researchers, government agencies, hospitals, foundations, and nonprofits. We redesigned the complete website, integrating its existing content across About, Services, Why Us, Partners & Projects, and Contact into one client journey.</p>
-            </header>
-            <dl className="srd-brief">
-              <div><dt>Scope</dt><dd>Full-site content integration, information architecture, interaction and UI design, and WordPress implementation.</dd></div>
-              <div><dt>Design</dt><dd>Another designer, SRD stakeholders, and I discussed the content structure, layouts, and interactions. We developed the design decisions together.</dd></div>
-              <div><dt>My contribution</dt><dd>I modified WordPress files locally to implement the agreed changes and coordinated the version upload with UW engineering.</dd></div>
+          <div className="uw-challenge" id="design-challenge">
+            <Intro number="02" label="The design challenge" title="How do we show the work without burying the form?">
+              <p>Another designer and I audited the site, reviewed similar research centers and spoke with SRD staff. We found that <strong>services, past work and contact details lived on three separate pages.</strong></p>
+              <p>We brought them together around three questions. For clients ready to talk, we put “Start a Conversation” at the top so they could skip straight to the form.</p>
+            </Intro>
+            <ResearchPath />
+          </div>
+          <div id="srd-home"><Comparison name="home" /></div>
+        </section>
+
+        <section className="dc-wrap dc-block" id="decisions">
+          <Intro number="03" label="Services" title="Start with the stage of the study.">
+            <p>The old list mixed tasks like recruitment with methods like phone interviews. Someone who already had a study plan had to sift through both.</p>
+            <p>We organized the work into <strong>four stages</strong>. A researcher can go straight to Step 03 for recruitment, then check the row below for phone interviews.</p>
+          </Intro>
+          <div id="srd-services"><Comparison name="services" /></div>
+          <div className="uw-duo">
+            <div id="about-srd">
+              <Comparison name="about" />
+              <h3>How experienced is SRD?</h3>
+              <p>We pulled 25+ years of experience and five survey modes out of two dense paragraphs and placed them beside the team’s affiliations.</p>
+            </div>
+            <div id="why-srd">
+              <Comparison name="why" />
+              <h3>Who will do the work?</h3>
+              <p>We replaced a general promise of quality with examples of how trained interviewers reach participants and work with clients.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="research" className="dc-wrap dc-block">
+          <Intro number="04" label="Partners & projects" title="What can a familiar name tell you?">
+            <p>The old page left visitors to match two lists of names. We grouped <strong>partners by institution type</strong> and linked them to related work. Try the UTHealth Houston card to see its two studies.</p>
+            <p>For researchers looking for <strong>experience like theirs</strong>, we made the studies browsable on their own. The Intergenerational Project (TIP) shows how SRD interviewed children, parents and teachers online, by phone and in person.</p>
+          </Intro>
+          <StudyExplorer />
+        </section>
+
+        <section className="dc-wrap dc-block uw-inquiry" id="contact-design">
+          <Intro number="05" label="Project inquiry" title="What if the plan is still taking shape?">
+            <p>Phone and email left researchers guessing what to send. We kept both options and added a form with <strong>only three required fields</strong> for name, email and type of support.</p>
+            <p>“Other / Not Sure Yet” lets someone ask for advice before they know which service to request. The brief and timeline can wait.</p>
+          </Intro>
+          <Comparison name="contact" />
+        </section>
+
+        <section id="iteration" className="uw-iteration">
+          <div className="dc-wrap">
+            <Intro number="06" label="Mobile iteration" title="One more row for larger type.">
+              <p>When I built the page in WordPress, UW’s mobile menu overlapped our six section links. I moved the menu below them, but fitting three links per row left me with 11 px type.</p>
+              <p>On phones up to 480 px wide, I switched to two columns. The extra row gave me room for <strong>14 px labels and taller tap targets.</strong></p>
+            </Intro>
+            <NavigationStudy />
+          </div>
+        </section>
+
+        <section id="outcome" className="dc-wrap dc-block">
+          <Intro number="07" label="Outcome" title="From services to inquiry on one page.">
+            <p>I built our layouts in UW’s WordPress theme and worked with Jo, a UW engineer, to launch the page. Jo set up the project records and connected the form to SRD’s inbox.</p>
+            <p>We haven’t measured how quickly researchers find a match or how many submit an inquiry.</p>
+          </Intro>
+          <div className="uw-delivery" id="delivery">
+            <dl>
+              <div><dt>Study profiles</dt><dd>11</dd></div>
+              <div><dt>Partner cards</dt><dd>13</dd></div>
+              <div><dt>Required fields</dt><dd>3 <span>of 7</span></dd></div>
             </dl>
-          </section>
+            <LiveSite />
+          </div>
+        </section>
 
-          <section className="project-section" id="delivery" aria-labelledby="srd-delivery-title">
-            <header className="srd-section-intro">
-              <p className="srd-kicker">Delivered changes</p>
-              <h2 id="srd-delivery-title">From scattered information to a connected inquiry journey.</h2>
-              <p>The redesigned website is live. These are the structural changes we delivered; their effect on client task completion and inquiry conversion has not been measured.</p>
-            </header>
-            <div className="srd-change-table srd-card">
-              <table>
-                <thead><tr><th scope="col">Before</th><th scope="col">After</th></tr></thead>
-                <tbody>{changes.map(([before, after]) => <tr key={before}><td>{before}</td><td>{after}</td></tr>)}</tbody>
-              </table>
-            </div>
-            <p className="srd-method-note"><a href="https://depts.washington.edu/sdrg/survey-research-division/welcome-to-the-survey-research-division/" target="_blank" rel="noreferrer">Visit the live UW / SRD website ↗</a></p>
-          </section>
-
-          <section className="project-section" id="problem" aria-labelledby="srd-problem-title">
-            <header className="srd-section-intro">
-              <p className="srd-kicker">The problem</p>
-              <h2 id="srd-problem-title">The content was there. The client journey needed structure.</h2>
-              <p>Organizational background, services, projects, collaborators, and contact details already existed across the original site. The redesign focused on integrating and structuring the existing content so clients could understand the offering, evaluate fit, and take the next step.</p>
-            </header>
-            <SrdVisual label="Previous website screenshots" scrollable panels={[
-              { label: "Our Work", src: "/srd/srd-original-work.png", width: 1912, height: 914,
-                alt: "The previous Our Work page lists current projects followed by collaborators, without structured research details.",
-                caption: "Original Our Work page: project titles and collaborator names appear as consecutive lists." },
-              { label: "Services", src: "/srd/srd-original-services.png", width: 1912, height: 914,
-                alt: "The previous Services page presents research capabilities in a dense list.",
-                caption: "Original Services page: capabilities and survey methods are presented in a long, nested list." },
-              { label: "About Us", src: "/srd/srd-original-about.png", width: 1912, height: 914,
-                alt: "Original About Us page describing SRD's university affiliation and data collection system.",
-                caption: "Original About Us page: institutional background and capabilities are communicated through paragraphs." },
-              { label: "Contact Us", src: "/srd/srd-original-contact.png", width: 1912, height: 914,
-                alt: "Original Contact Us page with a quote invitation, director contact details, and a staff link.",
-                caption: "Original Contact Us page: direct contact and quote information were already available." },
-            ]} />
-            <div className="srd-question-grid">
-              {questions.map(question => <article className="srd-card" key={question.title}><h3>{question.title}</h3><p>{question.body}</p></article>)}
-            </div>
-            <p className="srd-method-note">We framed the redesign through stakeholder conversations, a content audit, reference-site review, and WordPress constraint review.</p>
-          </section>
-
-          <section className="project-section" id="decisions" aria-labelledby="srd-structure-title">
-            <header className="srd-section-intro">
-              <p className="srd-kicker">Information architecture</p>
-              <h2 id="srd-structure-title">Organize content around client decisions.</h2>
-              <p><mark>We retained the site's content and organized it around understanding services, evaluating fit, and reaching out.</mark> About establishes context; Services explains support; Why Us, Partners, and Projects build the case for working together; Contact provides the next step.</p>
-            </header>
-            <ol className="srd-journey">
-              {stages.map(stage => <li className="srd-card" key={stage.title}><h3>{stage.title}</h3><p>{stage.body}</p></li>)}
-            </ol>
-          </section>
-
-          <section className="project-section" id="about-srd" aria-labelledby="srd-capabilities-title">
-            <header className="srd-section-intro">
-              <p className="srd-kicker">About · Services · Why SRD</p>
-              <h2 id="srd-capabilities-title">Make SRD's capabilities clear.</h2>
-              <p>Together, About, Services, and Why Us answer who SRD is, how it supports research, and why clients can trust the team. We translated existing content into capability cards, four project stages, and clear reasons to work together.</p>
-            </header>
-            <SrdVisual label="Redesigned capabilities sections" scrollable panels={[
-              { label: "About", src: "/srd/srd-redesigned-website.png", width: 1794, height: 4911,
-                alt: "Redesigned About section with UW affiliation, four capability cards, and research organization logos.",
-                caption: "University affiliation and capability cards make SRD's identity and expertise easy to scan.",
-                focus: { x: .16, y: .235, width: .68, height: .113 } },
-              { label: "Services", src: "/srd/srd-redesigned-website.png", width: 1794, height: 4911,
-                alt: "Redesigned Services section showing four research stages and the supported data collection methods.",
-                caption: "Four project stages organize support from study design to data delivery, with survey methods visible below.",
-                focus: { x: .16, y: .362, width: .68, height: .126 } },
-              { label: "Why SRD", src: "/srd/srd-redesigned-website.png", width: 1794, height: 4911,
-                alt: "Four Why Us cards covering research experience, interviewer expertise, partnership, and academic standards, followed by a Get in Touch prompt.",
-                caption: "Experience, partnership, and academic standards become four reasons to choose SRD, followed by Get in Touch.",
-                focus: { x: .16, y: .507, width: .68, height: .112 } },
-            ]} />
-          </section>
-
-          <section className="project-section" id="partners" aria-labelledby="srd-partners-title">
-            <header className="srd-section-intro">
-              <p className="srd-kicker">Partners</p>
-              <h2 id="srd-partners-title">Make institutional relationships easy to recognize.</h2>
-              <p>We separated institutional credibility from relevant research experience. Partners are grouped by institution type, with names and logos that clients can scan.</p>
-            </header>
-            <SrdDemo mode="partners" />
-          </section>
-
-          <section className="project-section" id="experience" aria-labelledby="srd-projects-title">
-            <header className="srd-section-intro">
-              <p className="srd-kicker">Projects</p>
-              <h2 id="srd-projects-title">Scan titles. Open the details that matter.</h2>
-              <p>The project list uses progressive disclosure to support a quick scan before deeper reading. <mark>Structured project details give clients the scale, method, population, and partner context needed to compare past work with their own needs.</mark></p>
-            </header>
-            <SrdDemo mode="projects" />
-            <p className="srd-method-note">The first seven projects provide a manageable starting point. View all projects preserves access to the complete catalog.</p>
-          </section>
-
-          <section className="project-section" id="contact-design" aria-labelledby="srd-contact-title">
-            <header className="srd-section-intro">
-              <p className="srd-kicker">Contact</p>
-              <h2 id="srd-contact-title">Help clients describe the project they have in mind.</h2>
-              <p>We brought the existing direct contact information into a dedicated inquiry section. <mark>We added a guided inquiry for support needs, project details, and timeline alongside direct email and phone contact.</mark> The form gives clients prompts for introducing their research.</p>
-            </header>
-            <SrdVisual label="Redesigned Contact section" scrollable panels={[{
-              label: "Project inquiry", src: "/srd/srd-redesigned-website.png", width: 1794, height: 4911,
-              alt: "Redesigned contact section pairing direct contact information with a form for project support needs, description, and timeline.",
-              caption: "A guided project inquiry sits alongside direct contact information.",
-              focus: { x: .16, y: .813, width: .68, height: .135 },
-            }]} />
-          </section>
-
-          <section className="project-section" id="outcome" aria-labelledby="srd-outcome-title">
-            <header className="srd-section-intro">
-              <p className="srd-kicker">Implementation & reflection</p>
-              <h2 id="srd-outcome-title">From shared design decisions to a live website.</h2>
-              <p>The team integrated the original content across the complete website, from institutional context and services to credibility, research experience, and inquiries. <mark>I implemented the agreed changes by modifying WordPress files locally, then worked with Jo, a UW engineer, to publish the redesigned pages.</mark></p>
-            </header>
-            <div className="srd-reflection">
-              <p><a href="https://depts.washington.edu/sdrg/survey-research-division/welcome-to-the-survey-research-division/" target="_blank" rel="noreferrer">Visit the live UW / SRD website</a></p>
-              <p>The project changed how I think about redesigns: each piece of content needs a clear role in what clients understand, trust, or do.</p>
-              <p>Next, I would test how quickly prospective clients can identify a relevant service or project and move toward contact.</p>
-            </div>
-          </section>
-
-          <section className="case-study-ending">
-            <div><p>Next Project</p><h2>Crossover Car</h2><Link href="/crossover-car">View Case Study →</Link></div>
-            <Link href="/#work">Back to Selected Work</Link>
-          </section>
-        </article>
-        <SiteFooter />
-      </div>
+        <section id="reflection" className="dc-wrap dc-block uw-reflection">
+          <Intro number="08" label="Reflection" title="I hid the best clue behind a click.">
+            <p>To keep the list short, we tucked the details inside each project. Looking back at <a href="#experience">TIP</a>, I realized the title still gives a researcher little reason to open it.</p>
+            <p>I’d test a one-line preview against the current list. I’d ask researchers to find a study that followed families over time, then compare <strong>which project they open first and how long it takes to find a match.</strong></p>
+          </Intro>
+          <figure className="uw-proposal">
+            <figcaption>Proposed project preview</figcaption>
+            <details>
+              <summary>
+                The Intergenerational Project (TIP)
+                <span>Annual interviews with 426 families</span>
+              </summary>
+              <p>Over 25 years, SRD interviewed children, parents and teachers online, by phone and in person.</p>
+            </details>
+          </figure>
+        </section>
+      </article>
+      <NextCase href="/crossover-car" image="/crossover-car/coast.webp" title="Crossover Car" number="03" />
     </main>
   );
 }

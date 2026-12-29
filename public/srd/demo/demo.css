@@ -1,40 +1,48 @@
+/* Only the embedded, exported examples use this stylesheet. */
 html { color-scheme: light; }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; }
 body { margin: 0; background: #fff; color: #3d3d3d; font: 16px/1.55 "Encode Sans Normal 400", Arial, sans-serif; }
 button { font: inherit; }
-[hidden] { display: none !important; }
-.demo-content { padding: 26px; }
+[hidden], .pp-card-hint { display: none !important; }
+.demo-content { padding: clamp(6px, 1.75vw, 10px); overflow-wrap: anywhere; }
 .pp-col-right { width: 100%; max-width: 640px; margin: 0 auto; }
 .pp-col-left { max-width: 820px; margin: 0 auto; }
-.demo-guide { position: sticky; top: 0; z-index: 3; margin: 0 0 22px; padding: 16px 20px; border-radius: 16px; background: #f5f5f7; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-.demo-guide ol { display: flex; align-items: center; gap: 24px; list-style: none; padding: 0; margin: 0; }
-.demo-guide li { display: flex; align-items: center; gap: 8px; color: #6e6e73; font-size: 13px; line-height: 1.3; }
-.demo-guide-number { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; flex: 0 0 22px; border-radius: 50%; background: #e8e8ed; font-size: 11px; }
-.demo-guide li[aria-current="step"] { color: #1d1d1f; font-weight: 600; }
-.demo-guide li[aria-current="step"] .demo-guide-number { background: #1d1d1f; color: #fff; }
-.demo-guide li[data-done="true"] .demo-guide-number { background: #e8e8ed; color: #424245; }
-.demo-guide-detail { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 12px; }
-.demo-guide-detail p { margin: 0; color: #515154; font-size: 13px; line-height: 1.5; }
-.demo-guide-next { padding: 0; border: 0; background: none; color: #0071e3; font-size: 13px; line-height: 1.5; cursor: pointer; }
-.demo-guide-next:hover { text-decoration: underline; }
-.demo-guide-next:focus-visible { outline: 2px solid #0071e3; outline-offset: 4px; border-radius: 3px; }
+.pp-section-title, .pp-projects-title { margin-bottom: 10px; line-height: 1.3; }
+.pp-tabs { display: grid; grid-template-columns: 1fr 1fr 1.45fr; overflow: visible; margin-bottom: 18px; }
+.pp-tab { white-space: normal; text-align: left; line-height: 1.35; padding: 8px 6px 10px 0; font-size: clamp(12px, 2.8vw, 14px); }
+.pp-tab:last-child { padding-right: 0; }
+.pp-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 2.3vw, 14px); }
+.pp-card { height: clamp(160px, 32vw, 178px); }
 .pp-card:focus-visible { outline: 2px solid #4b2e83; outline-offset: 3px; border-radius: 6px; }
-.pp-tab { white-space: normal; text-align: left; flex: 1; }
-.pp-card-logo { max-width: 100%; }
-.pp-modal-card { max-height: calc(100vh - 40px); }
-/* Touch cards flip on tap; focus must not prevent a second tap from closing. */
+.pp-card-face { padding: 10px; }
+.pp-card-logo-wrap { min-height: 0; width: 88%; height: 76px; }
+.pp-card-logo-wrap--dark { height: 54px; padding: 7px 9px; }
+.pp-card-logo { max-height: 100%; max-width: 100%; }
+.pp-modal-card { overscroll-behavior: contain; }
+.pp-acc-trigger { padding: 12px; gap: 10px; }
+.pp-acc-content { padding: 10px 12px 16px; }
+.pp-acc-meta, .pp-modal-meta { grid-template-columns: auto minmax(0, 1fr); }
+.pp-acc-trigger[aria-expanded="true"] { background: #f9f7ff; }
+.pp-modal-overlay { padding: 12px; }
+.pp-modal-card { padding: 28px 20px 20px; max-height: calc(100vh - 24px); }
+#pp-modal-source-row { font-size: .85em; }
+#pp-modal-source { color: #4b2e83; }
+
+/* Keep the second tap available even while a card retains focus. */
 body.pp-touch .pp-card:not(.is-flipped) .pp-card-inner { transform: none; }
-@media (max-width: 600px) {
-  .demo-content { padding: 20px 16px; }
-  .demo-guide { padding: 14px; border-radius: 14px; }
-  .demo-guide ol { justify-content: space-between; gap: 8px; }
-  .demo-guide li { gap: 6px; font-size: 12px; }
-  .pp-tab { font-size: .8em; padding-right: 10px; }
-  .pp-acc-content { padding-left: 16px; }
-  .pp-acc-meta { grid-template-columns: 1fr; gap: 2px; }
-  .pp-acc-meta dd { margin-bottom: 8px; }
-  .pp-modal-card { padding: 30px 20px 20px; }
-  .pp-modal-meta { grid-template-columns: 1fr; gap: 2px; }
-  .pp-modal-meta dd { margin-bottom: 8px; }
+@media (max-width: 479px) {
+  .pp-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pp-card-face { padding: 8px; }
+  .pp-acc-trigger { padding: 11px 9px; gap: 8px; }
+}
+@media (max-width: 355px) {
+  .pp-acc-meta, .pp-modal-meta { grid-template-columns: 1fr; gap: 2px; }
+  .pp-acc-meta dd, .pp-modal-meta dd { margin-bottom: 6px; }
+}
+@media (max-width: 275px) {
+  .pp-tabs { grid-template-columns: 1fr; border-bottom: 0; }
+  .pp-tab { margin-bottom: 0; }
+  .pp-card-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .pp-card-inner { transition: none; } }

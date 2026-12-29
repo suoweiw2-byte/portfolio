@@ -155,7 +155,8 @@ html body.apple-typography .poster-menu nav a {
 .poster-print { overflow: hidden; position: relative; background-color: #211d23; border: clamp(2px, .24cqw, 5px) solid #fffcf5; box-shadow: 0 5px 10px #332e2317, 0 16px 30px #38241320, 0 0 0 1px #241f1610; }
 .poster-print img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .poster-print > span { display: grid; position: absolute; inset: 0; place-items: center; }
-.print-clips img { object-position: 90% center; transform: scale(1.35) translateX(-12%); }
+.poster-print.print-clips { background: #fff; }
+.print-clips img { object-fit: contain; padding: 5%; }
 .print-car img { transform: scale(1.25) translateX(-9%); }
 .print-film img { transform: scale(1.18); }
 .print-film span { font-size: 3cqw; color: white; text-shadow: 0 2px 9px #0008; }

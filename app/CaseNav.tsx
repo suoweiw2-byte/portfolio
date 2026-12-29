@@ -24,7 +24,8 @@ export function CaseNav({ project, chapters }: {
       const top = window.scrollY;
       const total = document.documentElement.scrollHeight - window.innerHeight;
       const current = sections.reduce((a, s, i) => s.getBoundingClientRect().top <= 125 ? i : a, 0);
-      setActive(current);
+      // A short closing section may never reach the top of a tall viewport.
+      setActive(total > 0 && top >= total - 1 ? chapters.length - 1 : current);
       const visible = document.getElementById("overview")!.getBoundingClientRect().bottom < 86;
       header.hidden = !visible;
       if (!visible) setOpen(false);

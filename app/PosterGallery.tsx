@@ -8,18 +8,19 @@ import { FilmButton } from "./FilmButton";
 import { films } from "./films";
 import { projects } from "./projects";
 import { PortraitExpressions } from "./PortraitExpressions";
+import { clipsLogo } from "./clipsinsight/preview";
 
 const [clips, srd, car, portfolio] = projects;
 const [linden, cigarettes] = films;
 const [nba] = dataStories;
 const pieces = [
-  { ...clips, image: "/work/clips-glass-v1.jpg" },
+  { ...clips, image: clipsLogo },
   { ...linden, kind: "film", image: linden.cover ?? `https://i.ytimg.com/vi/${linden.id}/hqdefault.jpg` },
   { ...srd, image: "/work/srd-campus-v1.jpg" },
   { ...portfolio, image: "/work/seattle-bay.webp" },
   { ...nba, title: "NBA Attendance" },
   { ...cigarettes, kind: "film", image: `https://i.ytimg.com/vi/${cigarettes.id}/hqdefault.jpg` },
-  { ...car, image: "/work/crossover-studio-v1.jpg" },
+  { ...car, image: "/crossover-car/coast.webp" },
 ] as const;
 
 // The orbit is tilted in two axes. A card crosses the portrait plane twice per turn.
@@ -221,7 +222,8 @@ export function PosterGallery({ paused }: { paused: boolean }) {
                 {[0,1,2,3,4,5,6].map(i => <path key={i} d={`M${9 + i * 7} ${195 - i * 11}V195M${291 - i * 7} ${9 + i * 11}V9`} />)}
               </svg>
             ) : (
-              <Image src={piece.image} width={480} height={320} unoptimized loading="eager" draggable={false} alt="" />
+              <Image src={piece.image} width={480} height={320} unoptimized loading="eager" draggable={false} alt=""
+                style={piece.kind === "car" ? { objectPosition: "right center" } : undefined} />
             )}
             {piece.kind === "srd" && <span aria-hidden="true">W</span>}
             {piece.kind === "film" && !piece.href && <span aria-hidden="true">▶</span>}

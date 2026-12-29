@@ -1,99 +1,81 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ProjectHero } from "../ProjectHero";
-import { SiteFooter } from "../SiteFooter";
-import { CarNavigation } from "./CarNavigation";
-import { CaseMedia } from "./CaseMedia";
-import { FeatureOverview } from "./FeatureOverview";
-import { AutoMatchFlow } from "./AutoMatchFlow";
-import { AutoCheckStory } from "./AutoCheckStory";
-import { ComparisonStory } from "./ComparisonStory";
-import "./crossover-story.css";
-import "./crossover-curated.css";
+import { Arrow, CaseNav } from "../CaseNav";
+import { CaseHeader, Intro, NextCase } from "../DesignCase";
+import { DriveStory } from "./DriveStory";
+import { CaseProcess } from "./CaseProcess";
+import "./drive.css";
+import "./process.css";
 
 export const metadata: Metadata = {
   title: "Crossover Car Case Study — Suowei Wu",
-  description: "Leading the design of AutoMatch, AutoCheck, and Comparison to help first-time buyers translate everyday needs into used-car choices.",
+  description: "I led the design of three AI tools for first-time used-car buyers. A $13,300 price gap and a missing inspection shaped how I presented two options.",
 };
-function ChapterHeading({ label, title }: { label: string; title: string }) {
-  return <header className="car-chapter-heading"><p className="car-eyebrow">{label}</p><h2>{title}</h2></header>;
+
+const chapters = [
+  ["gap", "Problem"], ["research", "Research"], ["synthesis", "Challenge"], ["iterations", "Iteration"],
+  ["match", "AutoMatch"], ["check", "AutoCheck"], ["compare", "Comparison"],
+  ["outcome", "Outcome"], ["reflection", "Reflection"],
+] as const;
+
+function Opening() {
+  return (
+    <>
+      <CaseHeader />
+      <section className="drv-cover dc-wide" aria-labelledby="drv-title">
+        <Image src="/crossover-car/coast.webp" alt="A dark blue SUV on the Pacific coast at sunset." fill priority unoptimized />
+        <Link href="/#work" className="dc-back"><Arrow direction="back" /> Selected work</Link>
+        <div>
+          <p className="dc-kicker"><i aria-hidden="true" />AI interaction design <span>/</span> 03 of 04</p>
+          <h1 id="drv-title">Crossover <em>Car</em></h1>
+          <p className="drv-deck">I led the design of three AI tools to help first-time buyers decide which used cars to test-drive.</p>
+          <a className="drv-cta" href="#gap">Read the case study <Arrow direction="next" /></a>
+        </div>
+      </section>
+      <dl className="dc-meta dc-wrap" id="overview">
+        <div><dt>My role</dt><dd>UX/UI Designer · AI Feature Lead</dd></div>
+        <div><dt>Team</dt><dd>Four designers</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Status</dt><dd>Academic prototype · Figma</dd></div>
+      </dl>
+    </>
+  );
 }
+
 export default function CrossoverCarPage() {
   return (
-    <main className="page-shell cc-page-shell portfolio-case car-story car-curated">
-      <div className="site">
-        <CarNavigation />
-        <article className="cc-case-study">
-          <ProjectHero title="Crossover Car" number="03"
-            summary={{
-              headline: "AI car recommendations with reasons, risks, and trade-offs.",
-              contribution: "In a team of four designers, I led AutoMatch, AutoCheck, and Comparison, connecting buyer needs, vehicle evidence, and side-by-side trade-offs.",
-              outcome: { label: "Design contribution", value: "3 connected decision tools", detail: "Academic interactive prototype. Usability, assessment rules, and real-world outcomes remain unvalidated.", href: "#outcome", linkLabel: "Read the contribution & next steps" },
-            }}
-            facts={[{ label: "Role", value: "UX/UI Designer · AI Feature Lead" },{ label: "Timeline", value: "2026" },{ label: "Status", value: "Academic concept · Interactive prototype" }]}
-            image={{ src: "/crossover-car/crossover-cover.png", width: 2880, height: 1594, alt: "Crossover Car landing page introducing AI-assisted car-buying decisions." }}
-            captionLabel="Team" caption="Four designers. I led AutoMatch, AutoCheck, and Comparison."
-            designHref="#match" imageHref="#match" />
-
-          <section className="car-chapter car-overview" id="overview">
-            <ChapterHeading label="Overview" title="From everyday needs to a used-car shortlist." />
-            <p className="car-copy">Crossover Car is an academic team concept for helping first-time buyers clarify what they need, understand a vehicle, and weigh their options before a test drive. AutoCheck is its vehicle-evaluation tool, paired with Comparison to examine two-car trade-offs.</p>
-            <dl className="car-brief">
-              <div><dt>My role</dt><dd>I translated everyday needs into vehicle recommendations and made the reasons, risks, and trade-offs explicit across the three tools.</dd></div>
-            </dl>
-            <FeatureOverview />
-          </section>
-
-          <section className="car-chapter car-problem" id="gap">
-            <ChapterHeading label="The problem" title="Knowing your routine is not the same as knowing cars." />
-            <p className="car-copy car-scenario-intro">First-time buyers may know their budget and routine but struggle to judge price, mileage, and vehicle history. In a 2024 U.S. study, <a href="https://www.coxautoinc.com/insights/cox-automotives-car-buyer-journey-study-reveals-record-high-satisfaction-among-new-and-ev-buyers/" target="_blank" rel="noreferrer">64% of used-car buyers</a> were highly satisfied with their experience.</p>
-            <div className="car-problem-points">
-              <p>Broader U.S. car-shopping research provides context for the design:</p>
-              <ul>
-                <li><span className="car-problem-stat">53%</span><strong>Comparing unfamiliar options</strong><span>considered three or more brands when starting their search.</span><a className="car-problem-source" href="https://investors.cargurus.com/news-releases/news-release-details/cargurus-study-reveals-how-ai-and-omnichannel-shopping-are" target="_blank" rel="noreferrer">CarGurus, 2025 ↗</a></li>
-                <li><span className="car-problem-stat">47%</span><strong>Turning needs into criteria</strong><span>had no preference for domestic versus foreign brands, provided the vehicle met their needs.</span><a className="car-problem-source" href="https://www.deloitte.com/content/dam/assets-shared/docs/industries/consumer/2025/2025-global-automotive-consumer-study-january.pdf#page=16" target="_blank" rel="noreferrer">Deloitte, 2025 ↗</a></li>
-                <li><span className="car-problem-stat">98%</span><strong>Assessing hidden risks</strong><span>said a vehicle history report matters when considering a used car.</span><a className="car-problem-source" href="https://www.experian.com/blogs/insights/auto-data-driven-decisions-why-dealers-should-lead/" target="_blank" rel="noreferrer">Experian, 2025 ↗</a></li>
-                <li><span className="car-problem-stat">86%</span><strong>Building confidence</strong><span>still chose to see the vehicle in person before buying.</span><a className="car-problem-source" href="https://investors.cargurus.com/news-releases/news-release-details/cargurus-study-reveals-how-ai-and-omnichannel-shopping-are" target="_blank" rel="noreferrer">CarGurus, 2025 ↗</a></li>
-              </ul>
+    <main className="dc-study drive" id="context">
+      <Opening />
+      <CaseNav project="Crossover Car" chapters={chapters} />
+      <article>
+        <CaseProcess />
+        <DriveStory />
+        <section id="reflection" className="drv-outro dc-wrap dc-block">
+          <Intro number="09" label="Reflection" title="My layout picked a winner.">
+            <p>I called six seats optional, then gave the Kia the whole screen. That could make a third row look essential. I changed <a href="#match">AutoMatch to show both cars</a> so the family could weigh the $13,300 difference themselves.</p>
+            <p><strong>What I’d test next</strong></p>
+            <p>I’d compare the two layouts with first-time buyers. Can they explain when the extra seats matter and spot the missing inspection without a hint?</p>
+          </Intro>
+          <figure className="drv-first-match">
+            <a href="/crossover-car/flow-recommendation.png" target="_blank" rel="noreferrer">
+              <Image src="/crossover-car/flow-recommendation.png" alt="Open the original recommendation showing only the $37,800 Kia Telluride." width={801} height={628} unoptimized />
+            </a>
+            <figcaption>Earlier AutoMatch <a href="#match">See the revision <Arrow direction="up" /></a></figcaption>
+          </figure>
+          <details className="drv-sources">
+            <summary>Original design files <span>Earlier prototype</span></summary>
+            <div className="drv-originals">
+              {[
+                ["flow-summary.png","Buyer profile"], ["flow-recommendation.png","Recommendation"],
+                ["autocheck-full-page.svg","AutoCheck report"], ["comparison-full-page.svg","Full comparison"],
+              ].map(([file, label]) =>
+                <a key={file} href={`/crossover-car/${file}`} target="_blank" rel="noreferrer">{label} <Arrow /></a>)}
             </div>
-            <div className="car-entry-section">
-              <p className="car-copy">These findings frame the design problem; they are not a study of this concept’s users. My response connects <a href="#match">needs</a>, <a href="#check">vehicle evidence</a>, and <a href="#compare">trade-offs</a>, while leaving room for an in-person assessment.</p>
-            </div>
-          </section>
-
-          <section className="car-chapter car-match" id="match">
-            <ChapterHeading label="AutoMatch" title="Confirm the needs before recommending a car." />
-            <p className="car-copy">AutoMatch starts with everyday routines rather than vehicle specifications. <mark>I made AutoMatch’s interpretation of the buyer’s needs reviewable and editable before recommendations, so buyers can correct what the system understood.</mark></p>
-            <AutoMatchFlow />
-            <details id="match-walkthrough" className="car-demo">
-              <summary>Watch the AutoMatch walkthrough</summary>
-              <CaseMedia asset="match" caption="Earlier interactive prototype · Uses a different example scenario from the screens above." />
-            </details>
-          </section>
-
-          <section className="car-chapter car-product-chapter car-check-editorial" id="check">
-            <ChapterHeading label="AutoCheck" title="Make uncertainty actionable." />
-            <p className="car-copy"><mark>I separate vehicle evidence, deal value, and personal fit, while keeping missing inspections visible and linked to the next action.</mark></p>
-            <AutoCheckStory />
-            <p className="car-context-note">Illustrative data. Assessment rules remain unvalidated.</p>
-          </section>
-
-          <section className="car-chapter car-product-chapter car-compare-editorial" id="compare">
-            <ChapterHeading label="Comparison" title="Compare against the buyer’s priorities." />
-            <p className="car-copy"><mark>I separate requirements from preferences in an aligned comparison, keeping seating, cost, and unresolved checks visible.</mark></p>
-            <ComparisonStory />
-            <p className="car-context-note">Illustrative data. Costs and assessment rules remain unvalidated.</p>
-          </section>
-
-          <section className="car-chapter car-outcome" id="outcome">
-            <ChapterHeading label="Outcome & reflection" title="Support the decision, not replace it." />
-            <p className="car-copy">The concept connects needs, evidence, and trade-offs while keeping uncertainty visible. My design contribution was to make the reasons, risks, and trade-offs easier to inspect, with the final decision left to the buyer.</p>
-            <p className="car-copy">Next, test whether first-time buyers can explain the trade-offs and recognize what remains unverified. The data and assessment rules also need validation, including whether the recommendation wording suggests too much certainty. Usability and real-world outcomes remain unverified.</p>
-          </section>
-          <section className="case-study-ending cc-case-ending"><div><p>Next Project</p><h2>Personal Portfolio</h2><Link href="/portfolio-website">View Next Case Study →</Link></div><Link href="/#work">Back to Selected Work</Link></section>
-        </article>
-        <SiteFooter />
-      </div>
+          </details>
+        </section>
+      </article>
+      <NextCase href="/portfolio-website" image="/portfolio-website/about-cover.jpg" title="Personal Portfolio" number="04" />
     </main>
   );
 }
